@@ -4,7 +4,7 @@ alt: /KNOWN-ISSUES#english
 ---
 # HugeCommander — Problemi noti / Known issues
 
-Ultimo aggiornamento / Last updated: 25/11/2026 (versione / version 0.1.8)
+Ultimo aggiornamento / Last updated: 07/12/2026 (versione / version 0.1.9)
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -24,6 +24,11 @@ Windows: per usarlo di nuovo va ricollegato. In valutazione.
 
 **Cartelle di rete con credenziali diverse: corretto nella 0.1.8.** Il commander ora chiede nome utente e password nella sua finestra e supera il limite di Windows di un solo utente per server. Se succede ancora, segnalalo.
 
+**«Riprova come amministratore» manca nella versione dello Store.** Un'app
+dello Store non può riavviarsi da sola come amministratore: quando un file
+protetto non si copia o non si cancella, usa la versione zip oppure Esplora
+file.
+
 Per segnalare un problema: «Segnala un problema» nelle impostazioni del
 programma (Ctrl+,).
 
@@ -41,5 +46,9 @@ as Windows' "Safely Remove Hardware" does: plug it in again to use it. Under
 evaluation.
 
 **Network folders with different credentials: fixed in 0.1.8.** The commander now asks for user name and password in its own window and gets past Windows' one-user-per-server limit. If it still happens, please report it.
+
+**"Retry as administrator" is missing from the Store version.** A Store app
+cannot restart itself as administrator: when a protected file cannot be copied
+or deleted, use the zip version or File Explorer.
 
 To report a problem: "Report a problem" in the program's settings (Ctrl+,).

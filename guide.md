@@ -25,6 +25,13 @@ middle.
 
 - Ctrl+T new tab, Ctrl+W closes it, Ctrl+Tab and Ctrl+Shift+Tab switch tabs.
 - Ctrl+U swaps the two panes.
+- **Locked tabs (Alt+L, or right-click the tab):** the tab shows a lock and
+  stays on its folder; opening another folder from it opens a new tab next to
+  it. In Settings › Panes you can let the tab browse instead and go back to its
+  folder when you choose it again, and decide whether Ctrl+W may close it.
+- **Thumbnails (Ctrl+Shift+F1):** the tab shows the folder as tiles with
+  Windows' thumbnails; the arrow keys move between tiles. Size, and thumbnails
+  in network folders too, in Settings › Panes.
 - Ctrl+Shift+S saves the panes' tabs under a name ("Saved tabs" in the sidebar);
   click to reopen them.
 
@@ -32,8 +39,15 @@ middle.
 
 - Arrow keys, PgUp, PgDn, Home, End move the selection.
 - Enter opens; Backspace or Alt+↑ goes up a folder; Ctrl+\ goes to the drive root.
-- Alt+← and Alt+→: back and forward.
-- Ctrl+L: go to a path, also `\\server\share`.
+- Alt+← and Alt+→, or the mouse side buttons: back and forward.
+- **Recent folders (Alt+↓, or right-click the ← → arrows):** the folders opened
+  lately; type to filter, Enter opens, Delete removes. How many to keep and
+  whether to remember them after a restart in Settings › Panes.
+- Ctrl+L: go to a path, also `\\server\share`. In text fields Shift+arrows
+  select, Ctrl+arrows jump by a word.
+- **Terminal (Ctrl+Shift+T):** PowerShell or the Command Prompt (chosen in
+  Settings › General) already in the pane's folder; Ctrl+Alt+Shift+T opens it
+  as administrator.
 - Ctrl+R reloads (usually not needed: lists update by themselves).
 - Ctrl+H shows or hides hidden files.
 - Ctrl+F3, Ctrl+F4, Ctrl+F5, Ctrl+F6 sort by name, extension, date, size.
@@ -59,6 +73,12 @@ selection; Esc clears the selection.
   It never overwrites without asking.
 - **Recycle Bin (F8, Delete):** files go to the Recycle Bin, with a confirmation.
 - **Rename (F2 or Shift+F6):** selects the name without the extension.
+- **Attributes and dates (Alt+A):** read-only, hidden, system, archive,
+  modified and created dates of the selected files, also inside subfolders.
+- **Access denied:** when an operation fails because Windows denies access,
+  the operations panel offers "Retry as administrator", which repeats only
+  those items after Windows asks for consent (from the Recycle Bin the delete
+  becomes permanent, and the button says so).
 - **Multi-rename (Ctrl+M):** name mask, search and replace (also with a regular
   expression, Alt+R), letter case (Alt+C). The preview shows each new name; with
   a name in red nothing is renamed.
@@ -74,7 +94,9 @@ selection; Esc clears the selection.
 - **Right-click**, Shift+F10 or the Menu key: the program's menu with the
   commands that apply to the selection, each with its key; at the bottom
   "More Windows options…" opens the Windows menu (Shift+right-click opens it
-  directly). Shift+Enter: "Open with".
+  directly). In Settings › General, "Right-click menu" can give the right click
+  the Windows menu, and then Shift+right-click opens the program's one.
+  Shift+Enter: "Open with".
 - **Key bar** at the bottom: F3 View, F4 Edit, F5 Copy, F6 Move, F7 New
   folder, F8 Delete, Alt+F7 Search, also with a click. Turn it off in
   Settings › Panes.
@@ -141,6 +163,11 @@ them or reload.
 - **F3:** full-window preview. N and P: next and previous file. Esc closes.
 - Alt+W wraps long lines. You can view code, CSV, images and binary files
   (hex). In the preview, text can be selected and Ctrl+C copies it.
+- **PDF:** the real pages, one at a time, whole or as wide as the preview
+  (Settings › Viewer). ← → or PgUp/PgDn change page, Home and End go to the
+  first and last.
+- **Office documents** and other files Windows can thumbnail: the first page,
+  as Windows shows it.
 
 ## Search
 
@@ -185,6 +212,13 @@ the drive index it opens at once, even for a whole drive.
   window appears: user name (`DOMAIN\user` works too) and password;
   "Remember my credentials" saves them in Windows Credential Manager.
   Backspace returns to the list.
+- **SFTP, FTP and FTPS servers (Ctrl+F):** protocol, server, user and password
+  (or a private key for SFTP); the server opens like a folder and stays under
+  "Network". F5 and F6 copy and move between the computer and the server, F2
+  renames, F7 creates a folder, F8 deletes permanently (a server has no Recycle
+  Bin), F3 shows a downloaded copy. The first time you connect to an SFTP
+  server you confirm its key fingerprint; if it later changes, the program
+  refuses to connect and says so. Ctrl+Shift+F disconnects.
 - **Favorites:** Ctrl+D (1–9 to open, Delete to remove), or the star in the pane header.
 
 ## External drives
@@ -258,5 +292,11 @@ report the problem.
 | Alt+1…5 | Pane layout |
 | Ctrl+T / Ctrl+W | New tab / close tab |
 | Ctrl+L | Go to a path |
+| Alt+↓ | Recent folders |
+| Alt+L | Lock the tab |
+| Ctrl+Shift+F1 | Thumbnails |
+| Alt+A | Attributes and dates |
+| Ctrl+F | Connect to an SFTP/FTP server |
+| Ctrl+Shift+T | Terminal in the folder |
 | Ctrl+D | Favorites |
 | Ctrl+, | Settings |

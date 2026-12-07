@@ -25,6 +25,14 @@ doppio clic li riporta a metà.
 
 - Ctrl+T nuova scheda, Ctrl+W chiude, Ctrl+Tab e Ctrl+Maiusc+Tab cambiano scheda.
 - Ctrl+U scambia i due pannelli.
+- **Schede bloccate (Alt+L, o clic destro sulla scheda):** la scheda ha un
+  lucchetto e resta sulla sua cartella; aprire un'altra cartella da lì apre una
+  nuova scheda accanto. In Impostazioni › Pannelli si può scegliere invece che
+  la scheda navighi e torni alla sua cartella quando la riselezioni, e se
+  Ctrl+W può chiuderla.
+- **Miniature (Ctrl+Maiusc+F1):** la scheda mostra la cartella a riquadri con
+  le miniature di Windows; le frecce si muovono tra i riquadri. Grandezza e
+  miniature anche nelle cartelle di rete in Impostazioni › Pannelli.
 - Ctrl+Maiusc+S salva le schede dei pannelli con un nome («Schede salvate» nella
   barra laterale); un clic le riapre.
 
@@ -32,8 +40,15 @@ doppio clic li riporta a metà.
 
 - Frecce, PgSu, PgGiù, Home, Fine muovono la selezione.
 - Invio apre; Backspace o Alt+↑ sale di una cartella; Ctrl+\ va alla radice del disco.
-- Alt+← e Alt+→: indietro e avanti.
-- Ctrl+L: vai a un percorso, anche `\\server\condivisione`.
+- Alt+← e Alt+→, o i tasti laterali del mouse: indietro e avanti.
+- **Cartelle recenti (Alt+↓, o clic destro sulle frecce ← →):** le cartelle
+  aperte di recente; scrivendo si filtra, Invio apre, Canc toglie. Quante
+  tenerle e se ricordarle al riavvio in Impostazioni › Pannelli.
+- Ctrl+L: vai a un percorso, anche `\\server\condivisione`. Nei campi di testo
+  Maiusc+frecce seleziona, Ctrl+frecce salta di una parola.
+- **Terminale (Ctrl+Maiusc+T):** PowerShell o il Prompt dei comandi (si sceglie
+  in Impostazioni › Generale) già nella cartella del pannello;
+  Ctrl+Alt+Maiusc+T lo apre come amministratore.
 - Ctrl+R ricarica (di solito non serve: le liste si aggiornano da sole).
 - Ctrl+H mostra o nasconde i file nascosti.
 - Ctrl+F3, Ctrl+F4, Ctrl+F5, Ctrl+F6 ordinano per nome, estensione, data, dimensione.
@@ -60,6 +75,13 @@ intervallo. `+`, `-`, `*` del tastierino numerico selezionano un gruppo
   lascia una pillola nella barra di stato. Non sovrascrive mai senza chiedere.
 - **Cestino (F8, Canc):** i file vanno nel Cestino, con conferma.
 - **Rinomina (F2 o Maiusc+F6):** seleziona il nome senza l'estensione.
+- **Attributi e date (Alt+A):** sola lettura, nascosto, sistema, archivio,
+  data di modifica e di creazione dei file selezionati, anche dentro le
+  sottocartelle.
+- **Accesso negato:** se un'operazione non riesce perché Windows nega
+  l'accesso, il pannello delle operazioni offre «Riprova come
+  amministratore», che ripete solo quegli elementi dopo la conferma di Windows
+  (dal Cestino l'eliminazione diventa definitiva, e il pulsante lo dice).
 - **Rinomina multipla (Ctrl+M):** maschera del nome, cerca e sostituisci (anche
   con espressione regolare, Alt+R), maiuscole (Alt+C). L'anteprima mostra ogni
   nuovo nome; con un nome in rosso non rinomina niente.
@@ -75,7 +97,9 @@ intervallo. `+`, `-`, `*` del tastierino numerico selezionano un gruppo
 - **Clic destro**, Maiusc+F10 o il tasto Menu: il menu del programma con i
   comandi che valgono per la selezione, ognuno con il suo tasto; in fondo
   «Altre opzioni di Windows…» apre il menu di Windows (Maiusc+clic destro lo
-  apre subito). Maiusc+Invio: «Apri con».
+  apre subito). In Impostazioni › Generale, «Menu del clic destro» può dare al
+  clic destro il menu di Windows, e allora Maiusc+clic destro apre quello del
+  programma. Maiusc+Invio: «Apri con».
 - **Barra dei tasti** in basso: F3 Visualizza, F4 Modifica, F5 Copia, F6
   Sposta, F7 Nuova cartella, F8 Elimina, Alt+F7 Cerca, anche con un clic. Si
   toglie in Impostazioni › Pannelli.
@@ -144,6 +168,11 @@ ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
 - **F3:** anteprima a tutta finestra. N e P: file successivo e precedente. Esc chiude.
 - Alt+W manda a capo le righe lunghe. Si vedono codice, CSV, immagini e file
   binari (esadecimale). Nell'anteprima il testo si seleziona e Ctrl+C lo copia.
+- **PDF:** le pagine vere, una alla volta, intere o larghe quanto l'anteprima
+  (Impostazioni › Visualizzatore). ← → o PgSu/PgGiù cambiano pagina, Home e
+  Fine vanno alla prima e all'ultima.
+- **Documenti Office** e altri file di cui Windows sa fare la miniatura: la
+  prima pagina, come la mostra Windows.
 
 ## Ricerca
 
@@ -189,6 +218,13 @@ l'indice dei dischi si apre subito anche per un disco intero.
   finestra «Accesso alla rete»: nome utente (anche `DOMINIO\utente`) e
   password; «Ricorda le credenziali» le salva nel Gestore credenziali di
   Windows. Backspace torna all'elenco.
+- **Server SFTP, FTP e FTPS (Ctrl+F):** protocollo, server, utente e password
+  (o la chiave privata per SFTP); il server si apre come una cartella e resta
+  sotto «Rete». F5 e F6 copiano e spostano tra il computer e il server, F2
+  rinomina, F7 crea una cartella, F8 elimina definitivamente (sul server non
+  c'è un Cestino), F3 mostra una copia scaricata. La prima volta che ti colleghi
+  a un server SFTP si conferma l'impronta della sua chiave; se poi cambia, il
+  programma non si collega e lo dice. Ctrl+Maiusc+F chiude il collegamento.
 - **Preferiti:** Ctrl+D (1–9 per aprire, Canc per togliere), oppure la stella
   nell'intestazione del pannello.
 
@@ -262,5 +298,11 @@ Il file resta sul tuo computer: allegalo tu, se vuoi, quando segnali il problema
 | Alt+1…5 | Disposizione dei pannelli |
 | Ctrl+T / Ctrl+W | Nuova scheda / chiudi scheda |
 | Ctrl+L | Vai a un percorso |
+| Alt+↓ | Cartelle recenti |
+| Alt+L | Blocca la scheda |
+| Ctrl+Maiusc+F1 | Miniature |
+| Alt+A | Attributi e date |
+| Ctrl+F | Connetti a un server SFTP/FTP |
+| Ctrl+Maiusc+T | Terminale nella cartella |
 | Ctrl+D | Preferiti |
 | Ctrl+, | Impostazioni |
