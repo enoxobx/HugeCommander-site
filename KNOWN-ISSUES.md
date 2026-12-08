@@ -4,7 +4,7 @@ alt: /KNOWN-ISSUES#english
 ---
 # HugeCommander — Problemi noti / Known issues
 
-Ultimo aggiornamento / Last updated: 07/12/2026 (versione / version 0.1.9)
+Ultimo aggiornamento / Last updated: 09/12/2026 (versione / version 0.2.0)
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -29,6 +29,13 @@ dello Store non può riavviarsi da sola come amministratore: quando un file
 protetto non si copia o non si cancella, usa la versione zip oppure Esplora
 file.
 
+**RAR con password.** I RAR si leggono con il lettore che Windows ha già, che
+non apre quelli protetti da password; i RAR non si creano. Zip e 7z con
+password funzionano.
+
+**Video HEVC, AV1, VP9 e audio Ogg.** Li riproduce Windows: servono le
+estensioni gratuite del Microsoft Store, e l'anteprima dice quale.
+
 Per segnalare un problema: «Segnala un problema» nelle impostazioni del
 programma (Ctrl+,).
 
@@ -50,5 +57,12 @@ evaluation.
 **"Retry as administrator" is missing from the Store version.** A Store app
 cannot restart itself as administrator: when a protected file cannot be copied
 or deleted, use the zip version or File Explorer.
+
+**Password-protected RAR files.** RAR files are read with the reader Windows
+already has, which does not open password-protected ones; RAR files are not
+created. Password-protected zip and 7z work.
+
+**HEVC, AV1, VP9 video and Ogg audio.** Windows plays them: they need the free
+extensions from the Microsoft Store, and the preview says which one.
 
 To report a problem: "Report a problem" in the program's settings (Ctrl+,).

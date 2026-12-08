@@ -4,7 +4,7 @@ alt: /privacy#english
 ---
 # HugeCommander — Informativa sulla privacy / Privacy policy
 
-Ultimo aggiornamento / Last updated: 07/12/2026
+Ultimo aggiornamento / Last updated: 08/12/2026
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -34,6 +34,10 @@ file solo sul tuo computer:
   le schede salvate, le cartelle aperte all'ultima chiusura e quelle visitate
   di recente, le scorciatoie che hai cambiato e i server che hai salvato
   (indirizzo, nome utente, file della chiave; mai la password).
+- `%APPDATA%\HugeCommander\tags.json`: solo se dai etichette colorate ai
+  file, il percorso di ogni file etichettato, le sue etichette e il numero
+  con cui Windows identifica il file (così le etichette lo seguono quando
+  viene spostato). I file etichettati non vengono modificati.
 - `%APPDATA%\HugeCommander\known_hosts`: le chiavi pubbliche dei server SFTP
   che hai accettato, per accorgersi se cambiano.
 - `%APPDATA%\HugeCommander\crash.log`: solo se il programma si chiude per un
@@ -50,6 +54,9 @@ file solo sul tuo computer:
   impostazioni (Ricerca).
 - `%TEMP%\explorer-remote`: le copie dei file di un server che apri per
   vederli (F3, anteprima).
+- `%TEMP%\explorer-archive`: le copie dei file che apri da un archivio; da
+  un archivio con password la copia non è cifrata. La password dell'archivio
+  invece resta solo in memoria finché il programma è aperto.
 
 **Cosa legge da altri programmi.** Se presenti, HugeCommander legge (senza
 modificarli) le scorciatoie di Total Commander (`%APPDATA%\GHISLER\wincmd.ini`)
@@ -58,7 +65,7 @@ Code solo quando chiedi di importarne uno.
 
 **Come cancellare i dati.** Disinstallando HugeCommander dal Microsoft Store,
 o cancellando le cartelle `%APPDATA%\HugeCommander`,
-`%LOCALAPPDATA%\HugeCommander` e `%TEMP%\explorer-remote`; le password
+`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote` e `%TEMP%\explorer-archive`; le password
 ricordate si tolgono dal Gestore credenziali di Windows.
 
 **Contatti.** Per domande su questa informativa: supporto@ESEMPIO-DA-DEFINIRE
@@ -87,6 +94,10 @@ your computer only:
   saved tabs, the folders open when you last closed it and those visited
   lately, the shortcuts you changed and the servers you saved (address, user
   name, key file; never the password).
+- `%APPDATA%\HugeCommander\tags.json`: only if you give files colored
+  tags, the path of each tagged file, its tags and the number Windows uses
+  to identify the file (so the tags follow it when it is moved). The tagged
+  files themselves are not changed.
 - `%APPDATA%\HugeCommander\known_hosts`: the public keys of the SFTP
   servers you accepted, to notice if they change.
 - `%APPDATA%\HugeCommander\crash.log`: only if the program closes because of
@@ -103,6 +114,9 @@ your computer only:
   settings (Search).
 - `%TEMP%\explorer-remote`: copies of the server files you open to view
   them (F3, preview).
+- `%TEMP%\explorer-archive`: copies of the files you open from an archive;
+  from a password-protected archive the copy is not encrypted. The archive's
+  password instead stays only in memory while the program is open.
 
 **What it reads from other programs.** If present, HugeCommander reads
 (without changing them) the Total Commander shortcuts
@@ -111,7 +125,7 @@ Visual Studio Code themes only when you ask to import one.
 
 **How to delete the data.** Uninstall HugeCommander from the Microsoft Store,
 or delete the folders `%APPDATA%\HugeCommander`,
-`%LOCALAPPDATA%\HugeCommander` and `%TEMP%\explorer-remote`; remembered
+`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote` and `%TEMP%\explorer-archive`; remembered
 passwords are removed from Windows' Credential Manager.
 
 **Contact.** For questions about this policy: supporto@ESEMPIO-DA-DEFINIRE
