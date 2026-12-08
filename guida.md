@@ -33,8 +33,60 @@ doppio clic li riporta a metà.
 - **Miniature (Ctrl+Maiusc+F1):** la scheda mostra la cartella a riquadri con
   le miniature di Windows; le frecce si muovono tra i riquadri. Grandezza e
   miniature anche nelle cartelle di rete in Impostazioni › Pannelli.
+- **Vista a colonne (Ctrl+Maiusc+F3):** come la vista a colonne del Finder,
+  una colonna per cartella, dalla cartella in cui la si accende fino a quella
+  aperta, e dopo il contenuto della cartella sotto il cursore (per un file:
+  miniatura o icona, tipo, dimensione e date). ↑↓ nella colonna, → entra
+  nella cartella, ← torna alla colonna prima (dalla prima, la cartella sopra
+  diventa la prima); Invio, filtra mentre scrivi, F3…F8, Ctrl+C/X/V, menu,
+  trascinamento ed etichette valgono per la colonna col cursore, che è la
+  cartella della scheda. Un clic in un'altra colonna ci porta il cursore; file
+  trascinati su una colonna o su una sua cartella ci vanno dentro. Larghezza
+  delle colonne (anche trascinando un bordo) e ultima colonna del file in
+  Impostazioni › Pannelli. Non sui server FTP/SFTP, dentro gli archivi e
+  nell'elenco delle condivisioni (lì la scheda resta a elenco).
+- **Colonne:** clic destro sull'intestazione per scegliere quali mostrare;
+  si trascinano per cambiarne l'ordine. Oltre a nome, date, tipo, dimensione e
+  attributi ci sono le proprietà di Windows: dimensioni dell'immagine, data
+  di acquisizione, durata, titolo, autori, versione del file, modello della
+  fotocamera, velocità in bit. Si leggono in sottofondo solo per le righe a
+  schermo e si ricordano; si ordinano come le altre (i file senza il valore
+  in fondo). Non si leggono nelle cartelle di rete, sui server FTP/SFTP e
+  dentro gli archivi; dei file solo online (OneDrive) si usa la cache di
+  Windows, senza scaricarli.
 - Ctrl+Maiusc+S salva le schede dei pannelli con un nome («Schede salvate» nella
   barra laterale); un clic le riapre.
+- **Vista piatta (Ctrl+B):** la scheda mostra in un solo elenco tutti i file
+  della cartella e delle sue sottocartelle, ognuno con la sua cartella davanti
+  al nome in grigio (`docs\manuali\guida.pdf`), come la «branch view» di Total
+  Commander. Ordinamento, filtro mentre scrivi (sul nome del file), selezione,
+  F3, F4, F5, F6, F8, F2 e l'anteprima funzionano come sempre; Ctrl+R rilegge.
+  La lettura avviene in sottofondo: nella barra di stato quante cartelle e
+  file ha letto, × o Esc la annullano. Si ferma a 200.000 file (lo dice la
+  barra di stato). Ctrl+B di nuovo, un clic su «Vista piatta» o uscire dalla
+  cartella riportano all'elenco normale. Le cartelle non compaiono, come in
+  Total Commander, a meno di accendere Impostazioni › Pannelli › «Vista piatta (Ctrl+B):
+  anche le cartelle». Non sui server FTP/SFTP e dentro gli archivi. Se la
+  lettura non riesce, la scheda torna all'elenco normale e un avviso dice
+  perché (lo stesso per una ricerca salvata).
+- **Etichette colorate:** come nel Finder del Mac, ai file e alle cartelle si
+  danno etichette rosse, arancioni, gialle, verdi, blu, viola o grigie.
+  Ctrl+1…Ctrl+9 mettono la prima…nona etichetta ai file segnati (o a quello
+  sotto il cursore); se ce l'hanno già tutti, la tolgono. Ctrl+0 le toglie
+  tutte. Anche con il clic destro › «Etichette…» e nel pannello dei dettagli
+  (Alt+Maiusc+P), dove un clic su un pallino la mette o la toglie. Accanto al
+  nome compaiono i pallini colorati, in elenco, a miniature e nella vista
+  piatta; la colonna «Etichette» (clic destro sull'intestazione) ordina per
+  etichetta. Appena un file ne ha una, nella barra laterale compare la
+  sezione «Etichette»: un clic su un'etichetta mostra tutti i file che
+  l'hanno, su tutti i dischi. In Impostazioni › Pannelli si rinominano,
+  se ne aggiungono altre (fino a 64) e si sceglie di colorare tutta la riga.
+  Le etichette seguono il file quando lo rinomini o lo sposti, anche con
+  altri programmi, e quando lo copi con F5; vanno nel Cestino con lui (un
+  file nuovo salvato con lo stesso nome parte senza etichette). Valgono
+  per i dischi del PC e le cartelle di rete, non sui server FTP/SFTP e dentro
+  gli archivi. Il file resta com'è: sono scritte solo in `tags.json` (vedi
+  l'[informativa sulla privacy](privacy.md)).
 
 ## Navigazione
 
@@ -73,6 +125,9 @@ intervallo. `+`, `-`, `*` del tastierino numerico selezionano un gruppo
   pausa, annullare (i file già copiati restano) e, se qualcosa non riesce,
   «Riprova» ripete solo i file falliti. «In background» chiude il pannello e
   lascia una pillola nella barra di stato. Non sovrascrive mai senza chiedere.
+  Due file con lo stesso nome nella stessa operazione (dalla vista piatta, da
+  una ricerca salvata o dalle colonne) non finiscono uno sopra l'altro: il
+  secondo arriva come «nome (2)» e l'avviso finale lo dice.
 - **Cestino (F8, Canc):** i file vanno nel Cestino, con conferma.
 - **Rinomina (F2 o Maiusc+F6):** seleziona il nome senza l'estensione.
 - **Attributi e date (Alt+A):** sola lettura, nascosto, sistema, archivio,
@@ -134,6 +189,22 @@ Con più di due pannelli, il programma chiede prima quali due confrontare.
   (o un clic sul nome del file) cambia lato, Ctrl+S salva,
   Ctrl+Z annulla. Alt+1 tutte le righe, Alt+2 solo le differenze, Alt+3 solo
   le uguali, Alt+4 ignora le differenze minori (spazi, righe vuote).
+- **Due immagini** si confrontano come immagini: Alt+1 affiancate (stesso
+  zoom e stessa posizione: la rotella ingrandisce, trascinando si spostano
+  tutte e due), Alt+2 solo i pixel diversi, in magenta, con quanti sono e la
+  percentuale, Alt+3 una sopra l'altra con un cursore (← → o un clic) per
+  quanto si vede la destra. + e − ingrandiscono e riducono, 0 adatta alla
+  finestra. Con dimensioni diverse sono allineate in alto a sinistra; le due
+  dimensioni sono sotto i nomi.
+- **Due file binari** (o uno binario e uno di testo) si confrontano byte per
+  byte: righe di 16 byte con l'offset, esadecimale e caratteri di ogni lato,
+  i byte diversi evidenziati. F7 e F8 (o Alt+↑↓) passano da un blocco di
+  differenze all'altro, ↑↓ e PgSu/PgGiù scorrono. Funziona su file di
+  qualsiasi dimensione; dopo 10.000 blocchi di differenze il confronto si
+  ferma e lo dice.
+- Ctrl+R rilegge i file, Ctrl+U scambia i lati, Esc chiude: in tutti e tre i
+  confronti. Anche dal confronto di cartelle, Ctrl+Maiusc+D sulla coppia
+  sceglie il confronto giusto da solo.
 - **Ctrl+Maiusc+M**, unione a 3 vie (base, mio, loro): su un file con i
   conflitti di git, su tre file marcati o su due (chiede la base). Per ogni
   conflitto: Ctrl+Maiusc+← mio, → loro, ↓ entrambi, ↑ la base. F7 e F8 passano
@@ -173,6 +244,59 @@ ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
   Fine vanno alla prima e all'ultima.
 - **Documenti Office** e altri file di cui Windows sa fare la miniatura: la
   prima pagina, come la mostra Windows.
+- **Audio e video** (mp3, m4a, wav, flac, wma, mp4, mov, mkv, avi, wmv…):
+  li riproduce Windows, con i codec che ha. Di un video si vede subito il
+  primo fotogramma con risoluzione e durata; di un brano la copertina, se
+  c'è, con titolo, artista e album. Non parte niente da solo (si può
+  cambiare in Impostazioni › Visualizzatore, con il volume iniziale e la
+  ripetizione). Con le frecce sull'anteprima (F3, o Ctrl+→ in Ctrl+Q):
+  **Spazio** riproduce o mette in pausa, **← →** vanno indietro e avanti di
+  5 secondi, **↑↓** cambiano il volume, **M** toglie e rimette l'audio. Un
+  clic o un trascinamento sulla barra del tempo va a quel punto. Passare a
+  un altro file o chiudere l'anteprima ferma tutto; il file resta libero
+  anche mentre suona (si può rinominare o cancellare). Non si riproducono i
+  file sui server FTP/SFTP né dentro gli archivi (va estratto prima); un
+  file di OneDrive solo online si scarica solo quando si preme Spazio.
+  HEVC, AV1, VP9 e Ogg chiedono le estensioni gratuite del Microsoft Store:
+  il messaggio dice quale.
+- **Azioni rapide:** in alto nell'anteprima, nel menu del clic destro e
+  nella palette dei comandi (Ctrl+Maiusc+P). Valgono per i file marcati, o
+  per quello selezionato; girano in background, con l'avanzamento nel
+  pannello delle operazioni, e un file nuovo non va mai sopra uno che c'è
+  già (diventa «nome (2)»).
+  - Immagini: **R** e **L** (nell'anteprima) le ruotano a destra e a
+    sinistra, al loro posto, senza perdere niente: i JPEG senza perdita
+    quando i lati sono multipli di 16 (altrimenti prima chiede), con i loro
+    metadati e partendo da come l'immagine si vede (l'orientamento EXIF);
+    le PNG con i loro metadati, le WebP con profilo colore ed EXIF, le BMP.
+    PNG e WebP animate, WebP con metadati XMP e TIFF (pagine e metadati) non
+    si ruotano al loro posto: l'errore lo dice e il file resta com'è; per una
+    copia ruotata si converte prima in PNG. Ctrl+Z le riporta esattamente
+    com'erano.
+    **Ridimensiona…** (50%, 1920x1080 o il lato lungo) e **Converti…**
+    (PNG, JPEG, WebP, BMP, TIFF) creano file nuovi.
+  - PDF: **Unisci** i PDF marcati in uno nuovo, nell'ordine della lista;
+    **Copia pagine…** e **Togli pagine…** (per esempio `1-3, 8`) creano un
+    PDF nuovo; **Dividi** ne crea uno per pagina. L'originale resta com'è.
+  - Testo: **Codifica e fine riga…** converte in UTF-8, UTF-8 con BOM,
+    UTF-16 o ANSI, o porta i fine riga a CRLF o LF. Prima dice quanti file
+    cambiano e chiede conferma: i file si riscrivono al loro posto e Ctrl+Z
+    non li riporta indietro. Il file resta lo stesso: permessi, attributi,
+    data di creazione e flussi alternativi (il «contrassegno del Web» dei file
+    scaricati) restano; un collegamento simbolico resta tale e cambia il file
+    a cui punta; un file con più collegamenti fisici è riscritto al suo posto,
+    così tutti i suoi nomi vedono il contenuto nuovo.
+  - Ctrl+Z mette nel Cestino i file creati. In Impostazioni › Visualizzatore:
+    la qualità dei JPEG creati e se i file nuovi vanno accanto all'originale
+    o nella cartella dell'altro pannello.
+- **Dettagli (Alt+Maiusc+P, o «…» › Pannello dei dettagli):** nell'altro
+  pannello, al posto dell'anteprima, le proprietà del file selezionato:
+  nome, tipo, dimensione, date e attributi, poi quelle di Windows divise in
+  gruppi come in Esplora risorse › Proprietà › Dettagli, con i nomi di
+  Windows. Titolo, tag, valutazione, autori e commenti si modificano: un clic
+  sul valore, oppure Ctrl+→, ↑↓ e Invio (o F2); Esc o Tab tornano alla
+  lista. Le proprietà vuote che si possono aggiungere compaiono con
+  «aggiungi» (si nascondono in Impostazioni › Pannelli).
 
 ## Ricerca
 
@@ -186,7 +310,11 @@ ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
 - **Filtri:** nel nome si possono aggiungere `ext:pdf` (anche `ext:jpg;png`),
   `dim:>100mb` (o `<`, `>=`, `1mb..10mb`), `dm:oggi` (`ieri`, `settimana`,
   `mese`, `anno`, una data come `2024`, `05/2024`, `12/05/2024`, anche con `>`
-  `<` `..`), `cartella:` o `file:`. Esempio: `fattura ext:pdf dm:anno`.
+  `<` `..`), `cartella:` o `file:`, `tag:rosso` (anche `etichetta:`, il
+  colore in inglese come `tag:red`, `tag:rosso;blu` per l'una o l'altra,
+  `tag:` da solo per un'etichetta qualsiasi). Esempio: `fattura ext:pdf dm:anno`.
+  Una ricerca salvata con `tag:` è una «cartella intelligente»: mostra ogni
+  volta i file che hanno l'etichetta adesso.
   Valgono anche le parole di Everything (`size:`, `today`, `folder:`). Il
   pulsante «?» accanto al nome mostra tutta la sintassi con esempi: un clic
   ne aggiunge uno.
@@ -196,6 +324,14 @@ ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
   più spazio, il file più vecchio per primo. Ins segna un file, Ctrl+Maiusc+A
   segna tutte le copie tranne la più vecchia, F8 manda i segnati nel Cestino
   (Ctrl+Z li riporta).
+- **Ricerche salvate:** Ctrl+S (o «Salva…») nella ricerca la tiene con un
+  nome, con i suoi filtri, il testo, la cartella o «tutti i dischi». Compare
+  in «Ricerche salvate» nella barra laterale e in Ctrl+D dopo i preferiti: un
+  clic (o Invio) la rifà e ne mostra i risultati di adesso nella scheda, come
+  una cartella con il percorso davanti al nome; ci si lavora come in una
+  cartella (F3, F5, F8…). Ctrl+R la ripete; Ctrl+B o uscire riportano alla
+  cartella. Al passaggio del mouse la matita la rinomina e × la toglie (i
+  file restano); lo stesso nome salvato di nuovo la aggiorna.
 
 ## Spazio occupato
 
@@ -209,10 +345,21 @@ l'indice dei dischi si apre subito anche per un disco intero.
 
 ## Archivi, rete e preferiti
 
-- **Archivi:** Invio su un `.zip`, `.7z`, `.tar` o `.tar.gz` lo apre come una
-  cartella, con l'anteprima; F5 copia fuori. Dentro un archivio non si scrive.
-  Alt+F5 comprime: il formato segue il nome che scrivi (`.zip` se non lo
-  cambi). Alt+F9 estrae. I file rar non sono supportati.
+- **Archivi:** Invio su un `.zip`, `.7z`, `.rar`, `.tar` o `.tar.gz` lo apre
+  come una cartella, con l'anteprima; F5 copia fuori. Dentro un archivio non
+  si scrive. Alt+F5 comprime: il formato segue il nome che scrivi (`.zip` se
+  non lo cambi). Alt+F9 estrae.
+- **RAR:** si leggono (anche RAR5 e quelli divisi in parti, `.part1.rar` o
+  `.r00`) con il lettore che Windows ha già; non si creano. I RAR con
+  password non si aprono.
+- **Archivi con password:** zip e 7z protetti da password si aprono, si
+  vedono in anteprima e si estraggono: la prima volta compare la finestra
+  «Archivio protetto da password»; se la password è sbagliata lo dice e puoi
+  riprovare. La password resta in memoria finché l'app è aperta, mai su
+  disco. Per creare un archivio con password, in Alt+F5 premi Tab e scrivi la
+  password (solo `.zip` e `.7z`, cifratura AES-256; nei `.7z` sono cifrati
+  anche i nomi dei file). Un file aperto da un archivio con password è una
+  copia temporanea non cifrata.
 - **Rete e NAS:** scrivi `\\server` per l'elenco delle condivisioni (Ctrl+L),
   oppure `\\server\condivisione`. Se il server chiede di accedere, compare la
   finestra «Accesso alla rete»: nome utente (anche `DOMINIO\utente`) e
@@ -225,8 +372,8 @@ l'indice dei dischi si apre subito anche per un disco intero.
   c'è un Cestino), F3 mostra una copia scaricata. La prima volta che ti colleghi
   a un server SFTP si conferma l'impronta della sua chiave; se poi cambia, il
   programma non si collega e lo dice. Ctrl+Maiusc+F chiude il collegamento.
-- **Preferiti:** Ctrl+D (1–9 per aprire, Canc per togliere), oppure la stella
-  nell'intestazione del pannello.
+- **Preferiti:** Ctrl+D (1–9 per aprire, Canc per togliere; sotto i preferiti
+  anche le ricerche salvate), oppure la stella nell'intestazione del pannello.
 
 ## Unità esterne
 
@@ -243,10 +390,61 @@ Chiavette, dischi USB e schede compaiono e spariscono da sole sotto
 
 ## Scorciatoie e legenda (F1)
 
-Le scorciatoie di Total Commander vengono importate da sole. F1 apre la legenda
-con tutte le scorciatoie: scrivendo si filtra per comando o per tasto. Dalla
+Le scorciatoie di Total Commander vengono importate da sole. F1 apre la legenda:
+a sinistra le sezioni, a destra le scorciatoie di quella scelta (↑↓ o un clic
+per cambiarla). Scrivendo si cerca in tutte le sezioni, per comando o per tasto. Dalla
 legenda, F2 le modifica: clic su un tasto per cambiarlo, × per toglierlo, + per
 aggiungerne uno. «Ripristina predefinite» annulla le modifiche.
+
+## Comandi utente e barra dei pulsanti
+
+Un **comando utente** avvia un programma con i file dei pannelli, come in Total
+Commander. Si creano in Impostazioni › Tastiera › «Comandi utente e barra dei
+pulsanti» (o dalla palette, Ctrl+Maiusc+P): Ctrl+N ne crea uno, poi nome,
+programma (anche «Sfoglia…»), parametri e cartella di avvio (vuota: la cartella
+del pannello attivo). Le caselle: **Come amministratore** (Windows chiede il
+consenso), **Tieni aperta la console** (per leggere cosa scrive un programma a
+riga di comando), **Chiedi i parametri prima di eseguire** (mostra i parametri
+già riempiti, da cambiare o da annullare con Esc: è il `?` di Total Commander,
+che l'importazione tiene) e **Pulsante nella barra**. In fondo si vede la riga
+che partirebbe con i file di adesso. Invio salva, Esc annulla.
+
+Un comando si avvia dalla palette, da un tasto (F1 › F2, sezione «Comandi
+utente», o «Assegna un tasto…» nella finestra) o dal suo pulsante; trascinando
+dei file sul pulsante, il comando parte con quei file al posto della selezione.
+
+| Nei parametri | Diventa |
+|---|---|
+| `%P` | Cartella del file sotto il cursore, con `\` finale: quella del pannello attivo, ma nella vista piatta, in una ricerca salvata o nelle colonne quella in cui il file sta davvero, e per i file trascinati su un pulsante quella del primo; senza un file sotto il cursore, la cartella del pannello |
+| `%N` | Nome del file sotto il cursore (`%P%N`: il percorso completo) |
+| `%O` / `%E` | Il nome senza estensione / l'estensione |
+| `%S` | Ogni file selezionato, ognuno un parametro tra virgolette |
+| `%L` | Un file di testo con i percorsi selezionati, uno per riga, nella codifica ANSI di Windows come in Total Commander (un nome che non ci sta va con il nome breve 8.3, se c'è, altrimenti con `?` al posto delle lettere che mancano) |
+| `%UL` / `%WL` | Lo stesso file in UTF-8 / in UTF-16 con BOM |
+| `%T` | Come `%P`, nell'altro pannello |
+| `%M` | Nome del file sotto il cursore nell'altro pannello |
+| `%%` | Un `%` (per le variabili di cmd: `%%PATH%%`) |
+
+I nomi dei file sono sempre passati come testo: un nome con `&`, `%`, `;` o
+virgolette non può diventare un comando. Le variabili d'ambiente nel programma
+(`%WINDIR%\notepad.exe`) vengono espanse. Un programma scritto senza
+estensione (`build`) si cerca come fa Windows, nella cartella di avvio e poi
+nel `PATH`, e parte con il suo percorso completo: se è un file `.bat` o `.cmd`,
+i nomi arrivano a cmd nella forma sicura per cmd. Se non si trova e un nome
+contiene `& | < > ^ % !`, il comando non parte e l'avviso chiede il percorso
+completo.
+
+La **barra dei pulsanti** compare sotto la barra degli strumenti quando ha
+almeno un pulsante: un pulsante avvia un comando utente (con l'icona del
+programma) o un comando dell'app (con il suo nome). Clic destro su un pulsante:
+modifica, togli dalla barra, aggiungi un pulsante. Nella finestra dei comandi
+Alt+↑↓ sposta il pulsante scelto e Canc lo toglie. Si spegne in Impostazioni ›
+Pannelli › «Barra dei pulsanti».
+
+«Importa comandi e pulsanti da Total Commander» (Impostazioni › Tastiera) legge
+i comandi `em_` di `usercmd.ini` e la barra indicata in `wincmd.ini`: si
+aggiungono a quelli che ci sono; i pulsanti di comandi che qui non esistono
+vengono saltati e contati.
 
 ## Impostazioni, tema e lingua
 
@@ -287,6 +485,8 @@ Il file resta sul tuo computer: allegalo tu, se vuoi, quando segnali il problema
 | Ctrl+M | Rinomina multipla |
 | Ctrl+Z | Annulla l'ultima operazione |
 | Ctrl+Q / F3 | Anteprima nel pannello / a tutta finestra |
+| Spazio · ← → · ↑↓ · M nell'anteprima | Audio e video: riproduci/pausa · 5 secondi · volume · muto |
+| Alt+Maiusc+P | Pannello dei dettagli (proprietà del file) |
 | Alt+F7 | Cerca (anche `doppi:` per i file doppi) |
 | Ctrl+Maiusc+U | Spazio occupato |
 | Maiusc+F2 | Confronta cartelle |
@@ -301,8 +501,14 @@ Il file resta sul tuo computer: allegalo tu, se vuoi, quando segnali il problema
 | Alt+↓ | Cartelle recenti |
 | Alt+L | Blocca la scheda |
 | Ctrl+Maiusc+F1 | Miniature |
+| Ctrl+Maiusc+F3 | Vista a colonne; ← → la colonna prima e dopo |
+| Ctrl+B | Vista piatta: i file di tutte le sottocartelle |
+| Ctrl+1…9 / Ctrl+0 | Mette o toglie un'etichetta colorata / le toglie tutte |
+| Ctrl+S nella ricerca | Salva la ricerca |
 | Alt+A | Attributi e date |
 | Ctrl+F | Connetti a un server SFTP/FTP |
 | Ctrl+Maiusc+T | Terminale nella cartella |
+| Ctrl+Maiusc+P | Palette dei comandi, anche quelli utente |
+| Tasto scelto in F1 | Un comando utente |
 | Ctrl+D | Preferiti |
 | Ctrl+, | Impostazioni |

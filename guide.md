@@ -32,8 +32,54 @@ middle.
 - **Thumbnails (Ctrl+Shift+F1):** the tab shows the folder as tiles with
   Windows' thumbnails; the arrow keys move between tiles. Size, and thumbnails
   in network folders too, in Settings › Panes.
+- **Column view (Ctrl+Shift+F3):** as the Finder's column view, one column
+  per folder, from the folder where you turn it on down to the open one, then
+  the content of the folder under the cursor (for a file: thumbnail or icon,
+  kind, size and dates). ↑↓ in the column, → enters the folder, ← goes back
+  to the column before (from the first, the folder above becomes the first);
+  Enter, type-to-filter, F3…F8, Ctrl+C/X/V, the menu, dragging and tags act
+  on the column with the cursor, which is the tab's folder. A click in
+  another column moves the cursor there; files dropped on a column or on one
+  of its folders go into it. Column width (also by dragging a border) and the
+  file's last column in Settings › Panes. Not on FTP/SFTP servers, inside
+  archives or in the list of shares (there the tab stays a list).
+- **Columns:** right-click the header to choose which are shown; drag them to
+  reorder. Besides name, dates, type, size and attributes there are Windows'
+  properties: image dimensions, date taken, length, title, authors, file
+  version, camera model, bit rate. They are read in the background only for
+  the rows on screen and remembered; they sort like the others (files without
+  the value last). They are not read in network folders, on FTP/SFTP servers
+  or inside archives; for online-only files (OneDrive) Windows' cache is used,
+  without downloading them.
 - Ctrl+Shift+S saves the panes' tabs under a name ("Saved tabs" in the sidebar);
   click to reopen them.
+- **Flat view (Ctrl+B):** the tab lists every file of the folder and of its
+  subfolders in one list, each with its folder in grey before the name
+  (`docs\manuals\guide.pdf`), as Total Commander's branch view. Sorting,
+  filter as you type (on the file name), selection, F3, F4, F5, F6, F8, F2 and
+  the preview work as usual; Ctrl+R reads it again. It is read in the
+  background: the status bar shows how many folders and files so far, × or Esc
+  cancel. It stops at 200,000 files (the status bar says so). Ctrl+B again, a
+  click on "Flat view" or leaving the folder go back to the normal list.
+  Folders are not listed, as in Total Commander, unless you turn on Settings ›
+  Panes › "Flat view (Ctrl+B): folders too". Not on FTP/SFTP servers or inside archives.
+  If the reading fails, the tab goes back to the normal listing and a notice
+  says why (the same for a saved search).
+- **Colored tags:** as in the Mac Finder, files and folders get red, orange,
+  yellow, green, blue, purple or gray tags. Ctrl+1…Ctrl+9 put the first…ninth
+  tag on the marked files (or the one under the cursor); if they all have it
+  already, they take it off. Ctrl+0 takes them all off. Also with right click
+  › "Tags…" and in the details pane (Alt+Shift+P), where a click on a dot puts
+  the tag on or takes it off. Colored dots show next to the name, in the list,
+  the thumbnails and the flat view; the "Tags" column (right-click the header)
+  sorts by tag. As soon as a file has a tag, the sidebar shows a "Tags"
+  section: a click on a tag shows every file that has it, on every drive. In
+  Settings › Panes you rename them, add more (up to 64) and choose to color
+  the whole row. Tags follow the file when you rename or move it, also with
+  other programs, and when you copy it with F5; they go to the Recycle Bin
+  with it (a new file saved under the same name starts untagged). They work on the PC's drives and network folders, not on FTP/SFTP
+  servers or inside archives. The file stays as it is: tags are only written
+  to `tags.json` (see the [privacy policy](privacy.md)).
 
 ## Navigation
 
@@ -70,7 +116,10 @@ selection; Esc clears the selection.
   bottom right with progress, speed and time left. You can pause, cancel (files
   already copied stay) and, if something fails, "Retry" repeats only the failed
   files. "In background" closes the panel and leaves a pill in the status bar.
-  It never overwrites without asking.
+  It never overwrites without asking. Two files with the same name in the
+  same operation (from the flat view, a saved search or the columns) never
+  land on each other: the second arrives as "name (2)" and the final notice
+  says so.
 - **Recycle Bin (F8, Delete):** files go to the Recycle Bin, with a confirmation.
 - **Rename (F2 or Shift+F6):** selects the name without the extension.
 - **Attributes and dates (Alt+A):** read-only, hidden, system, archive,
@@ -130,6 +179,20 @@ With more than two panes, the app first asks which two to compare.
   file name) switches side, Ctrl+S saves, Ctrl+Z undoes.
   Alt+1 all lines, Alt+2 only differences, Alt+3 only identical lines, Alt+4
   ignores minor differences (spaces, empty lines).
+- **Two images** are compared as images: Alt+1 side by side (same zoom and
+  position: the wheel zooms, dragging moves both), Alt+2 only the different
+  pixels, in magenta, with how many and the percentage, Alt+3 one over the
+  other with a slider (← → or a click) for how much of the right one shows.
+  + and − zoom in and out, 0 fits the window. Different sizes are aligned
+  top left; both sizes are under the names.
+- **Two binary files** (or a binary and a text file) are compared byte by
+  byte: rows of 16 bytes with the offset, hex and characters of each side,
+  the different bytes highlighted. F7 and F8 (or Alt+↑↓) move between blocks
+  of differences, ↑↓ and PgUp/PgDn scroll. It works on files of any size;
+  after 10,000 blocks of differences the comparison stops and says so.
+- Ctrl+R reads the files again, Ctrl+U swaps the sides, Esc closes: in all
+  three comparisons. From the folder comparison too, Ctrl+Shift+D on the
+  pair picks the right comparison by itself.
 - **Ctrl+Shift+M**, three-way merge (base, mine, theirs): on a file with git
   conflicts, on three marked files, or on two (it asks for the base). For each
   conflict: Ctrl+Shift+← mine, → theirs, ↓ both, ↑ the base. F7 and F8 move
@@ -168,6 +231,57 @@ them or reload.
   first and last.
 - **Office documents** and other files Windows can thumbnail: the first page,
   as Windows shows it.
+- **Audio and video** (mp3, m4a, wav, flac, wma, mp4, mov, mkv, avi, wmv…):
+  played by Windows, with the codecs it has. A video shows its first frame
+  at once, with resolution and length; a song its cover, if it has one, with
+  title, artist and album. Nothing starts by itself (this can be changed in
+  Settings › Viewer, with the starting volume and looping). With the arrow
+  keys on the preview (F3, or Ctrl+→ in Ctrl+Q): **Space** plays or pauses,
+  **← →** go back and forward 5 seconds, **↑↓** change the volume, **M**
+  mutes and unmutes. A click or a drag on the time bar goes to that point.
+  Moving to another file or closing the preview stops everything; the file
+  stays free even while it plays (it can be renamed or deleted). Files on
+  FTP/SFTP servers and inside archives do not play (extract them first); a
+  OneDrive online-only file is downloaded only when you press Space. HEVC,
+  AV1, VP9 and Ogg need the free extensions from the Microsoft Store: the
+  message says which.
+- **Quick actions:** at the top of the preview, in the right-click menu and
+  in the command palette (Ctrl+Shift+P). They work on the marked files, or
+  on the selected one; they run in the background, with progress in the
+  operations panel, and a new file never goes over an existing one (it
+  becomes «name (2)»).
+  - Images: **R** and **L** (in the preview) rotate them right and left, in
+    place, losing nothing: JPEGs losslessly when their sides are multiples
+    of 16 (otherwise it asks first), with their metadata and starting from
+    how the image is shown (the EXIF orientation); PNGs with their metadata,
+    WebPs with colour profile and EXIF, BMPs. Animated PNGs and WebPs, WebPs
+    with XMP metadata and TIFFs (pages and metadata) are not rotated in
+    place: the error says so and the file stays as it is; for a rotated copy,
+    convert it to PNG first. Ctrl+Z puts them back exactly as they were.
+    **Resize…** (50%, 1920x1080 or
+    the longer side) and **Convert…** (PNG, JPEG, WebP, BMP, TIFF) make new
+    files.
+  - PDF: **Merge** the marked PDFs into a new one, in list order; **Copy
+    pages…** and **Remove pages…** (for example `1-3, 8`) make a new PDF;
+    **Split** makes one per page. The original stays as it is.
+  - Text: **Encoding and line endings…** converts to UTF-8, UTF-8 with BOM,
+    UTF-16 or ANSI, or sets line endings to CRLF or LF. It first tells how
+    many files change and asks: the files are rewritten in place and Ctrl+Z
+    does not bring them back. The file stays the same file: permissions,
+    attributes, creation date and alternate streams (the "Mark of the Web"
+    of downloaded files) stay; a symbolic link stays a link and the file it
+    points to changes; a file with more hard links is rewritten in place, so
+    all its names see the new contents.
+  - Ctrl+Z puts the new files in the Recycle Bin. In Settings › Viewer: the
+    quality of the JPEGs created and whether new files go next to the
+    original or into the other pane's folder.
+- **Details (Alt+Shift+P, or «…» › Details pane):** in the other pane, instead
+  of the preview, the selected file's properties: name, type, size, dates and
+  attributes, then Windows' own, grouped as in File Explorer › Properties ›
+  Details, with Windows' names. Title, tags, rating, authors and comments can
+  be changed: click the value, or Ctrl+→, ↑↓ and Enter (or F2); Esc or Tab go
+  back to the list. Empty properties that can be added show «add» (hide them
+  in Settings › Panes).
 
 ## Search
 
@@ -180,8 +294,11 @@ them or reload.
 - **Filters:** add to the name `ext:pdf` (also `ext:jpg;png`), `size:>100mb`
   (or `<`, `>=`, `1mb..10mb`), `dm:today` (`yesterday`, `thisweek`,
   `thismonth`, `thisyear`, a date such as `2024`, `2024-05`, `12/05/2024`,
-  also with `>` `<` `..`), `folder:` or `file:`. Example: `invoice ext:pdf
-  dm:thisyear`. The Italian words work too (`dim:`, `oggi`, `cartella:`).
+  also with `>` `<` `..`), `folder:` or `file:`, `tag:red` (also
+  `etichetta:` or the Italian name `tag:rosso`, `tag:red;blue` for either,
+  `tag:` alone for any tag). Example: `invoice ext:pdf dm:thisyear`. A saved
+  search with `tag:` is a "smart folder": each time it shows the files that
+  have the tag now. The Italian words work too (`dim:`, `oggi`, `cartella:`).
   The "?" button next to the name shows the whole syntax with examples: a
   click adds one.
 - **Duplicate files:** type `dupe:` (with other filters if you like, e.g.
@@ -190,6 +307,14 @@ them or reload.
   the oldest file first. Insert marks a file, Ctrl+Shift+A marks every copy
   but the oldest, F8 sends the marked ones to the Recycle Bin (Ctrl+Z brings
   them back).
+- **Saved searches:** Ctrl+S (or "Save…") in the search keeps it under a name,
+  with its filters, text, folder or "every drive". It shows under "Saved
+  searches" in the sidebar and in Ctrl+D after the favorites: a click (or
+  Enter) runs it again and shows its current results in the tab, like a folder
+  with the path before each name; you work there as in a folder (F3, F5,
+  F8…). Ctrl+R runs it again; Ctrl+B or leaving go back to the folder. On
+  hover, the pencil renames it and × removes it (the files stay); saving the
+  same name again updates it.
 
 ## Disk usage
 
@@ -203,10 +328,21 @@ the drive index it opens at once, even for a whole drive.
 
 ## Archives, network and favorites
 
-- **Archives:** Enter on a `.zip`, `.7z`, `.tar` or `.tar.gz` opens it like a
-  folder, with preview; F5 copies out. Nothing can be written inside an
+- **Archives:** Enter on a `.zip`, `.7z`, `.rar`, `.tar` or `.tar.gz` opens it
+  like a folder, with preview; F5 copies out. Nothing can be written inside an
   archive. Alt+F5 packs: the format follows the name you type (`.zip` unless
-  you change it). Alt+F9 extracts. rar files are not supported.
+  you change it). Alt+F9 extracts.
+- **RAR:** read (RAR5 and archives split in parts, `.part1.rar` or `.r00`,
+  too) with the reader Windows already has; not created. RAR files with a
+  password do not open.
+- **Password-protected archives:** password-protected zip and 7z files open,
+  preview and extract: the first time the "Password-protected archive" window
+  appears; a wrong password is reported and you can try again. The password
+  stays in memory while the app is open, never on disk. To create an archive
+  with a password, press Tab in Alt+F5 and type the password (`.zip` and
+  `.7z` only, AES-256 encryption; in `.7z` files the file names are
+  encrypted too). A file opened from a password-protected archive is an
+  unencrypted temporary copy.
 - **Network and NAS:** type `\\server` for the list of shares (Ctrl+L), or
   `\\server\share`. If the server asks you to sign in, the "Network sign-in"
   window appears: user name (`DOMAIN\user` works too) and password;
@@ -219,7 +355,8 @@ the drive index it opens at once, even for a whole drive.
   Bin), F3 shows a downloaded copy. The first time you connect to an SFTP
   server you confirm its key fingerprint; if it later changes, the program
   refuses to connect and says so. Ctrl+Shift+F disconnects.
-- **Favorites:** Ctrl+D (1–9 to open, Delete to remove), or the star in the pane header.
+- **Favorites:** Ctrl+D (1–9 to open, Delete to remove; the saved searches are
+  listed below the favorites), or the star in the pane header.
 
 ## External drives
 
@@ -237,9 +374,60 @@ USB sticks, USB disks and cards appear and disappear by themselves under
 ## Shortcuts and legend (F1)
 
 Total Commander shortcuts are imported automatically. F1 opens the legend with
-all shortcuts: type to filter by command or key. From the legend, F2 edits them:
+the sections on the left and the shortcuts of the chosen one on the right (↑↓ or
+a click to change it). Type to search all sections, by command or key. From the legend, F2 edits them:
 click a key to change it, × to remove it, + to add one. "Restore defaults"
 undoes all changes.
+
+## User commands and button bar
+
+A **user command** starts a program with the files of the panes, as in Total
+Commander. Create them in Settings › Keyboard › "User commands and button bar"
+(or from the palette, Ctrl+Shift+P): Ctrl+N creates one, then name, program
+(also "Browse…"), parameters and start folder (empty: the active pane's
+folder). The checkboxes: **As administrator** (Windows asks for consent),
+**Keep the console open** (to read what a command-line program writes),
+**Ask for the parameters before running** (shows the parameters filled in,
+to change or to cancel with Esc: Total Commander's `?`, which the import
+keeps) and **Button on the bar**. At the bottom you see the line that would start with
+the current files. Enter saves, Esc cancels.
+
+A command starts from the palette, from a key (F1 › F2, section "User
+commands", or "Assign a key…" in the dialog) or from its button; dropping
+files on the button starts the command with those files instead of the
+selection.
+
+| In the parameters | Becomes |
+|---|---|
+| `%P` | Folder of the file under the cursor, with a trailing `\`: the active pane's, but in the flat view, a saved search or the columns the one the file is really in, and for files dropped on a button the first one's; with no file under the cursor, the pane's folder |
+| `%N` | Name of the file under the cursor (`%P%N`: the full path) |
+| `%O` / `%E` | The name without extension / the extension |
+| `%S` | Each selected file, each a quoted parameter |
+| `%L` | A text file with the selected paths, one per line, in Windows' ANSI code page as in Total Commander (a name that does not fit goes as its 8.3 short name, if there is one, else with `?` for the missing letters) |
+| `%UL` / `%WL` | The same file in UTF-8 / in UTF-16 with BOM |
+| `%T` | As `%P`, in the other pane |
+| `%M` | Name of the file under the cursor in the other pane |
+| `%%` | A `%` (for cmd variables: `%%PATH%%`) |
+
+File names are always passed as text: a name with `&`, `%`, `!`, `;` or
+quotes cannot become a command. Environment variables in the program
+(`%WINDIR%\notepad.exe`) are expanded. A program written without extension
+(`build`) is looked for as Windows does, in the start folder and then in
+`PATH`, and starts by its full path: if it is a `.bat` or `.cmd` file, the
+names reach cmd in the form safe for cmd. If it is not found and a name
+contains `& | < > ^ % !`, the command does not start and the notice asks for
+the full path.
+
+The **button bar** appears under the toolbar when it has at least one button:
+a button starts a user command (with the program's icon) or an app command
+(with its name). Right-click a button: edit, remove from the bar, add a button.
+In the commands dialog Alt+↑↓ moves the chosen button and Del removes it. Turn
+it off in Settings › Panes › "Button bar".
+
+"Import commands and buttons from Total Commander" (Settings › Keyboard) reads
+the `em_` commands of `usercmd.ini` and the bar named in `wincmd.ini`: they are
+added to the existing ones; buttons of commands that do not exist here are
+skipped and counted.
 
 ## Settings, theme and language
 
@@ -281,6 +469,8 @@ report the problem.
 | Ctrl+M | Multi-rename |
 | Ctrl+Z | Undo last operation |
 | Ctrl+Q / F3 | Preview in pane / full window |
+| Space · ← → · ↑↓ · M in the preview | Audio and video: play/pause · 5 seconds · volume · mute |
+| Alt+Shift+P | Details pane (file properties) |
 | Alt+F7 | Search (also `dupe:` for duplicate files) |
 | Ctrl+Shift+U | Disk usage |
 | Shift+F2 | Compare folders |
@@ -295,8 +485,14 @@ report the problem.
 | Alt+↓ | Recent folders |
 | Alt+L | Lock the tab |
 | Ctrl+Shift+F1 | Thumbnails |
+| Ctrl+Shift+F3 | Column view; ← → the column before and after |
+| Ctrl+B | Flat view: the files of every subfolder |
+| Ctrl+1…9 / Ctrl+0 | Put on or take off a colored tag / take them all off |
+| Ctrl+S in the search | Save the search |
 | Alt+A | Attributes and dates |
 | Ctrl+F | Connect to an SFTP/FTP server |
 | Ctrl+Shift+T | Terminal in the folder |
+| Ctrl+Shift+P | Command palette, user commands included |
+| Key chosen in F1 | A user command |
 | Ctrl+D | Favorites |
 | Ctrl+, | Settings |
