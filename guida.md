@@ -434,17 +434,35 @@ i nomi arrivano a cmd nella forma sicura per cmd. Se non si trova e un nome
 contiene `& | < > ^ % !`, il comando non parte e l'avviso chiede il percorso
 completo.
 
-La **barra dei pulsanti** compare sotto la barra degli strumenti quando ha
-almeno un pulsante: un pulsante avvia un comando utente (con l'icona del
+I **pulsanti** compaiono nella barra laterale, nella sezione «Pulsanti» sotto i
+Preferiti, quando ce n'è almeno uno (il + della sezione apre la finestra dei
+comandi); in Impostazioni › Pannelli › «Barra dei pulsanti» si possono mettere
+sopra i pannelli, come la barra di Total Commander, o nascondere. Un pulsante avvia un comando utente (con l'icona del
 programma) o un comando dell'app (con il suo nome). Clic destro su un pulsante:
 modifica, togli dalla barra, aggiungi un pulsante. Nella finestra dei comandi
-Alt+↑↓ sposta il pulsante scelto e Canc lo toglie. Si spegne in Impostazioni ›
-Pannelli › «Barra dei pulsanti».
+Alt+↑↓ sposta il pulsante scelto e Canc lo toglie.
 
 «Importa comandi e pulsanti da Total Commander» (Impostazioni › Tastiera) legge
 i comandi `em_` di `usercmd.ini` e la barra indicata in `wincmd.ini`: si
 aggiungono a quelli che ci sono; i pulsanti di comandi che qui non esistono
 vengono saltati e contati.
+
+## Claude Code
+
+Se usi [Claude Code](https://claude.com/claude-code), nell'intestazione del
+pannello compare ✦ con il numero di chat del progetto aperto (il repository git,
+o la cartella fuori da git), con un pallino se una è stata scritta negli ultimi
+10 minuti. Un clic, o Ctrl+Maiusc+J, le elenca dalla più recente: scrivendo si
+filtrano, Invio ne riprende una nel terminale (`claude --resume`), la prima riga
+apre una chat nuova nella cartella. Le chat sono lette da
+`%USERPROFILE%\.claude\projects` senza modificarle.
+
+In Impostazioni › Claude Code si sceglie il colore del contatore e si cambiano
+alcune impostazioni di Claude Code: per quanto tiene le chat del terminale, la
+lingua delle risposte, gli aggiornamenti, la firma nei commit e la memoria tra
+le sessioni. Ogni cambio mostra prima la riga che verrà scritta nel suo
+`settings.json`; il file com'era resta in `settings.json.bak` e Ctrl+Z lo
+rimette. «Apri settings.json» apre il file nell'editor per tutto il resto.
 
 ## Impostazioni, tema e lingua
 

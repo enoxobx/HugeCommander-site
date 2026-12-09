@@ -4,7 +4,7 @@ alt: /privacy#english
 ---
 # HugeCommander — Informativa sulla privacy / Privacy policy
 
-Ultimo aggiornamento / Last updated: 08/12/2026
+Ultimo aggiornamento / Last updated: 09/12/2026
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -62,6 +62,14 @@ file solo sul tuo computer:
 modificarli) le scorciatoie di Total Commander (`%APPDATA%\GHISLER\wincmd.ini`)
 e le grammatiche dei colori di Visual Studio Code; i temi di Visual Studio
 Code solo quando chiedi di importarne uno.
+
+**Claude Code.** Se usi Claude Code, HugeCommander legge sul tuo computer
+le sue chat (`%USERPROFILE%\.claude\projects`: la cartella, il titolo e la
+data di ognuna) per mostrare quelle del progetto aperto; non le modifica e
+non le invia da nessuna parte. Scrive nelle impostazioni di Claude Code
+(`%USERPROFILE%\.claude\settings.json`) solo quando cambi una voce in
+Impostazioni › Claude Code e confermi, lasciando il file com'era in
+`settings.json.bak`.
 
 **Come cancellare i dati.** Disinstallando HugeCommander dal Microsoft Store,
 o cancellando le cartelle `%APPDATA%\HugeCommander`,
@@ -122,6 +130,14 @@ your computer only:
 (without changing them) the Total Commander shortcuts
 (`%APPDATA%\GHISLER\wincmd.ini`) and the Visual Studio Code color grammars;
 Visual Studio Code themes only when you ask to import one.
+
+**Claude Code.** If you use Claude Code, HugeCommander reads its chats on
+your computer (`%USERPROFILE%\.claude\projects`: the folder, title and date
+of each) to show those of the open project; it does not change them or send
+them anywhere. It writes to Claude Code's settings
+(`%USERPROFILE%\.claude\settings.json`) only when you change an item in
+Settings › Claude Code and confirm, keeping the file as it was in
+`settings.json.bak`.
 
 **How to delete the data.** Uninstall HugeCommander from the Microsoft Store,
 or delete the folders `%APPDATA%\HugeCommander`,

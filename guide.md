@@ -418,16 +418,34 @@ names reach cmd in the form safe for cmd. If it is not found and a name
 contains `& | < > ^ % !`, the command does not start and the notice asks for
 the full path.
 
-The **button bar** appears under the toolbar when it has at least one button:
-a button starts a user command (with the program's icon) or an app command
+The **buttons** appear in the sidebar, in the "Buttons" section under the
+Favorites, once there is at least one (the section's + opens the commands
+dialog); Settings › Panes › "Button bar" can put them above the panes, like
+Total Commander's bar, or hide them. A button starts a user command (with the program's icon) or an app command
 (with its name). Right-click a button: edit, remove from the bar, add a button.
-In the commands dialog Alt+↑↓ moves the chosen button and Del removes it. Turn
-it off in Settings › Panes › "Button bar".
+In the commands dialog Alt+↑↓ moves the chosen button and Del removes it.
 
 "Import commands and buttons from Total Commander" (Settings › Keyboard) reads
 the `em_` commands of `usercmd.ini` and the bar named in `wincmd.ini`: they are
 added to the existing ones; buttons of commands that do not exist here are
 skipped and counted.
+
+## Claude Code
+
+If you use [Claude Code](https://claude.com/claude-code), the pane header shows
+✦ with the number of chats of the open project (the git repository, or the
+folder outside git), with a dot when one was written to in the last 10 minutes.
+A click, or Ctrl+Shift+J, lists them newest first: typing filters them, Enter
+resumes one in the terminal (`claude --resume`), the first row starts a new
+chat in the folder. The chats are read from `%USERPROFILE%\.claude\projects`
+without changing them.
+
+Settings › Claude Code sets the color of the counter and changes a few of
+Claude Code's own settings: how long it keeps terminal chats, the language of
+its answers, updates, the commit signature and memory across sessions. Each
+change first shows the line it will write to its `settings.json`; the file as
+it was stays in `settings.json.bak` and Ctrl+Z puts it back. "Open
+settings.json" opens the file in the editor for everything else.
 
 ## Settings, theme and language
 
