@@ -4,7 +4,7 @@ alt: /KNOWN-ISSUES#english
 ---
 # HugeCommander — Problemi noti / Known issues
 
-Ultimo aggiornamento / Last updated: 09/12/2026 (versione / version 0.2.0)
+Ultimo aggiornamento / Last updated: 09/12/2026 (versione / version 0.2.1)
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -12,6 +12,12 @@ Ultimo aggiornamento / Last updated: 09/12/2026 (versione / version 0.2.0)
 ---
 
 ## Italiano
+
+**Chat di Claude Code: una chat nuova compare al cambio di cartella.** Il
+contatore e l'elenco si aggiornano quando la cartella cambia o con Ctrl+R, non
+mentre scrivi in Claude. Il formato dei file delle chat non è pubblico: se
+Claude Code lo cambia, l'elenco può restare vuoto finché HugeCommander non si
+aggiorna.
 
 **Git: la lettera di stato non segue i comandi dati fuori.** Dopo un
 `git add` o un `git commit` dati da un terminale, la lettera accanto ai file
@@ -42,6 +48,11 @@ programma (Ctrl+,).
 ---
 
 ## English
+
+**Claude Code chats: a new chat shows when the folder changes.** The counter
+and the list refresh when the folder changes or with Ctrl+R, not while you
+write in Claude. The chat files' format is not public: if Claude Code changes
+it, the list may stay empty until HugeCommander is updated.
 
 **Git: the status letter does not follow commands run elsewhere.** After a
 `git add` or `git commit` run in a terminal, the letter next to the files stays
