@@ -434,13 +434,16 @@ i nomi arrivano a cmd nella forma sicura per cmd. Se non si trova e un nome
 contiene `& | < > ^ % !`, il comando non parte e l'avviso chiede il percorso
 completo.
 
-I **pulsanti** compaiono nella barra laterale, nella sezione «Pulsanti» sotto i
-Preferiti, quando ce n'è almeno uno (il + della sezione apre la finestra dei
-comandi); in Impostazioni › Pannelli › «Barra dei pulsanti» si possono mettere
-sopra i pannelli, come la barra di Total Commander, o nascondere. Un pulsante avvia un comando utente (con l'icona del
-programma) o un comando dell'app (con il suo nome). Clic destro su un pulsante:
-modifica, togli dalla barra, aggiungi un pulsante. Nella finestra dei comandi
-Alt+↑↓ sposta il pulsante scelto e Canc lo toglie.
+I **pulsanti** stanno nella barra laterale, nella sezione «Pulsanti» sotto i
+Preferiti: il + della sezione apre la finestra dei comandi. Per il primo
+pulsante: +, Ctrl+N, nome e programma, «Pulsante nella barra», Invio; per un
+comando dell'app, clic destro su «Pulsanti» › «Aggiungi un pulsante…» e lo si
+sceglie nella palette. In Impostazioni › Pannelli › «Barra dei pulsanti» si
+possono mettere sopra i pannelli, come la barra di Total Commander, o
+nascondere. Un pulsante avvia un comando utente (con l'icona del programma) o
+un comando dell'app (con il suo nome). Clic destro su un pulsante: modifica,
+togli dalla barra, aggiungi un pulsante. Nella finestra dei comandi Alt+↑↓
+sposta il pulsante scelto e Canc lo toglie.
 
 «Importa comandi e pulsanti da Total Commander» (Impostazioni › Tastiera) legge
 i comandi `em_` di `usercmd.ini` e la barra indicata in `wincmd.ini`: si

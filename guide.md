@@ -418,12 +418,15 @@ names reach cmd in the form safe for cmd. If it is not found and a name
 contains `& | < > ^ % !`, the command does not start and the notice asks for
 the full path.
 
-The **buttons** appear in the sidebar, in the "Buttons" section under the
-Favorites, once there is at least one (the section's + opens the commands
-dialog); Settings › Panes › "Button bar" can put them above the panes, like
-Total Commander's bar, or hide them. A button starts a user command (with the program's icon) or an app command
-(with its name). Right-click a button: edit, remove from the bar, add a button.
-In the commands dialog Alt+↑↓ moves the chosen button and Del removes it.
+The **buttons** sit in the sidebar, in the "Buttons" section under the
+Favorites: the section's + opens the commands dialog. For the first button: +,
+Ctrl+N, name and program, "Button on the bar", Enter; for an app command,
+right-click "Buttons" › "Add a button…" and pick it in the palette. Settings ›
+Panes › "Button bar" can put them above the panes, like Total Commander's bar,
+or hide them. A button starts a user command (with the program's icon) or an
+app command (with its name). Right-click a button: edit, remove from the bar,
+add a button. In the commands dialog Alt+↑↓ moves the chosen button and Del
+removes it.
 
 "Import commands and buttons from Total Commander" (Settings › Keyboard) reads
 the `em_` commands of `usercmd.ini` and the bar named in `wincmd.ini`: they are
