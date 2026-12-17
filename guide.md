@@ -379,6 +379,15 @@ a click to change it). Type to search all sections, by command or key. From the 
 click a key to change it, × to remove it, + to add one. "Restore defaults"
 undoes all changes.
 
+**Start HugeCommander with a key.** The Store version has a fixed path that
+stays valid after every update:
+`%LOCALAPPDATA%\Microsoft\WindowsApps\HugeCommander.exe` (from Run or a
+terminal, `HugeCommander` is enough). In PowerToys › Keyboard Manager, assign it
+to a key: remap a shortcut, action "Run program", that path as the program and
+"Show window" if it is already running; the key opens HugeCommander or brings
+it to the front. The alias is turned off in Windows Settings › Apps › Advanced
+app settings › App execution aliases.
+
 ## User commands and button bar
 
 A **user command** starts a program with the files of the panes, as in Total
