@@ -4,7 +4,7 @@ alt: /privacy#english
 ---
 # HugeCommander — Informativa sulla privacy / Privacy policy
 
-Ultimo aggiornamento / Last updated: 09/12/2026
+Ultimo aggiornamento / Last updated: 17/12/2026
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -64,9 +64,10 @@ e le grammatiche dei colori di Visual Studio Code; i temi di Visual Studio
 Code solo quando chiedi di importarne uno.
 
 **Claude Code.** Se usi Claude Code, HugeCommander legge sul tuo computer
-le sue chat (`%USERPROFILE%\.claude\projects`: la cartella, il titolo e la
-data di ognuna) per mostrare quelle del progetto aperto; non le modifica e
-non le invia da nessuna parte. Scrive nelle impostazioni di Claude Code
+le sue chat (`%USERPROFILE%\.claude\projects`: la cartella, il titolo, il ramo
+git e la data di ognuna) per mostrarle raggruppate per area di lavoro; non le
+invia da nessuna parte e non le modifica, tranne quando sposti una chat nel
+Cestino (Canc, dopo una conferma). Scrive nelle impostazioni di Claude Code
 (`%USERPROFILE%\.claude\settings.json`) solo quando cambi una voce in
 Impostazioni › Claude Code e confermi, lasciando il file com'era in
 `settings.json.bak`.
@@ -132,9 +133,10 @@ your computer only:
 Visual Studio Code themes only when you ask to import one.
 
 **Claude Code.** If you use Claude Code, HugeCommander reads its chats on
-your computer (`%USERPROFILE%\.claude\projects`: the folder, title and date
-of each) to show those of the open project; it does not change them or send
-them anywhere. It writes to Claude Code's settings
+your computer (`%USERPROFILE%\.claude\projects`: the folder, title, git
+branch and date of each) to show them grouped by workspace; it does not send
+them anywhere and does not change them, except when you move a chat to the
+Recycle Bin (Del, after a confirmation). It writes to Claude Code's settings
 (`%USERPROFILE%\.claude\settings.json`) only when you change an item in
 Settings › Claude Code and confirm, keeping the file as it was in
 `settings.json.bak`.

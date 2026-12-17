@@ -98,8 +98,10 @@ doppio clic li riporta a metà.
   tenerle e se ricordarle al riavvio in Impostazioni › Pannelli.
 - Ctrl+L: vai a un percorso, anche `\\server\condivisione`. Nei campi di testo
   Maiusc+frecce seleziona, Ctrl+frecce salta di una parola.
-- **Terminale (Ctrl+Maiusc+T):** PowerShell o il Prompt dei comandi (si sceglie
-  in Impostazioni › Generale) già nella cartella del pannello;
+- **Terminale (Ctrl+Maiusc+T):** già nella cartella del pannello; si sceglie in
+  Impostazioni › Generale tra PowerShell 7 (predefinito, se installato), Windows
+  PowerShell, Prompt dei comandi e Git Bash, e vale anche per le chat di Claude
+  Code. Si apre nella finestra scelta in Windows (Windows Terminal o la console);
   Ctrl+Alt+Maiusc+T lo apre come amministratore.
 - Ctrl+R ricarica (di solito non serve: le liste si aggiornano da sole).
 - Ctrl+H mostra o nasconde i file nascosti.
@@ -464,10 +466,18 @@ vengono saltati e contati.
 Se usi [Claude Code](https://claude.com/claude-code), nell'intestazione del
 pannello compare ✦ con il numero di chat del progetto aperto (il repository git,
 o la cartella fuori da git), con un pallino se una è stata scritta negli ultimi
-10 minuti. Un clic, o Ctrl+Maiusc+J, le elenca dalla più recente: scrivendo si
-filtrano, Invio ne riprende una nel terminale (`claude --resume`), la prima riga
-apre una chat nuova nella cartella. Le chat sono lette da
-`%USERPROFILE%\.claude\projects` senza modificarle.
+10 minuti. Un clic, o Ctrl+Maiusc+J, apre l'elenco delle chat di tutte le aree
+di lavoro, da qualsiasi cartella: ogni area (un repository, con i suoi worktree,
+o una cartella fuori da git) è un gruppo, con l'area della cartella aperta in cima
+e già aperta, le altre chiuse dalla più recente. → ← o un clic sul nome aprono e
+chiudono un'area. Ogni chat mostra la sottocartella in cui è stata aperta, il
+ramo git su cui lavorava (se non è main o master) e la data. Scrivendo si cerca
+in tutte le aree, anche per ramo; Invio riprende la chat nel terminale
+(`claude --resume`), la prima riga apre una chat nuova nella cartella. Le chat sono lette da
+`%USERPROFILE%\.claude\projects` senza modificarle. Canc sposta nel Cestino la
+chat scelta, dopo una conferma: il suo file, la cartella accanto con lo stesso
+nome (spesso la parte più pesante) e la sua cronologia dei file. Una chat
+scritta negli ultimi 5 minuti non si sposta, perché può essere ancora aperta.
 
 In Impostazioni › Claude Code si sceglie il colore del contatore e si cambiano
 alcune impostazioni di Claude Code: per quanto tiene le chat del terminale, la

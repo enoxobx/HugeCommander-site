@@ -91,8 +91,10 @@ middle.
   whether to remember them after a restart in Settings › Panes.
 - Ctrl+L: go to a path, also `\\server\share`. In text fields Shift+arrows
   select, Ctrl+arrows jump by a word.
-- **Terminal (Ctrl+Shift+T):** PowerShell or the Command Prompt (chosen in
-  Settings › General) already in the pane's folder; Ctrl+Alt+Shift+T opens it
+- **Terminal (Ctrl+Shift+T):** already in the pane's folder; Settings › General
+  chooses PowerShell 7 (the default, when installed), Windows PowerShell, the
+  Command Prompt or Git Bash, also for Claude Code chats. It opens in the window
+  chosen in Windows (Windows Terminal or the console); Ctrl+Alt+Shift+T opens it
   as administrator.
 - Ctrl+R reloads (usually not needed: lists update by themselves).
 - Ctrl+H shows or hides hidden files.
@@ -447,10 +449,18 @@ skipped and counted.
 If you use [Claude Code](https://claude.com/claude-code), the pane header shows
 ✦ with the number of chats of the open project (the git repository, or the
 folder outside git), with a dot when one was written to in the last 10 minutes.
-A click, or Ctrl+Shift+J, lists them newest first: typing filters them, Enter
-resumes one in the terminal (`claude --resume`), the first row starts a new
-chat in the folder. The chats are read from `%USERPROFILE%\.claude\projects`
-without changing them.
+A click, or Ctrl+Shift+J, opens the chats of every work area, from any folder:
+each area (a repository, with its worktrees, or a folder outside git) is a
+group, the open folder's area at the top and already open, the others closed,
+most recent first. → ← or a click on its name opens and closes an area. Each
+chat shows the subfolder it was started in, the git branch it worked on (when
+not main or master) and the date. Typing searches every area, by branch too;
+Enter resumes the chat in the terminal (`claude --resume`), the first row starts
+a new chat in the folder. The chats are read from `%USERPROFILE%\.claude\projects`
+without changing them. Del moves the chosen chat to the Recycle Bin, after a
+confirmation: its file, the folder beside it with the same name (often the
+larger part) and its file history. A chat written to in the last 5 minutes is
+not moved, as it may still be open.
 
 Settings › Claude Code sets the color of the counter and changes a few of
 Claude Code's own settings: how long it keeps terminal chats, the language of
