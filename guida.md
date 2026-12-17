@@ -396,6 +396,15 @@ per cambiarla). Scrivendo si cerca in tutte le sezioni, per comando o per tasto.
 legenda, F2 le modifica: clic su un tasto per cambiarlo, × per toglierlo, + per
 aggiungerne uno. «Ripristina predefinite» annulla le modifiche.
 
+**Avviare HugeCommander con un tasto.** La versione dello Store ha un percorso
+fisso, che resta valido dopo ogni aggiornamento:
+`%LOCALAPPDATA%\Microsoft\WindowsApps\HugeCommander.exe` (da Esegui o da un
+terminale basta `HugeCommander`). Con PowerToys › Keyboard Manager si assegna a
+un tasto: rimappa un collegamento, azione «Esegui programma», quel percorso
+come programma e «Mostra finestra» se è già in esecuzione; il tasto apre
+HugeCommander o lo porta davanti. L'alias si spegne in Impostazioni di Windows
+› App › Impostazioni app avanzate › Alias di esecuzione delle app.
+
 ## Comandi utente e barra dei pulsanti
 
 Un **comando utente** avvia un programma con i file dei pannelli, come in Total
