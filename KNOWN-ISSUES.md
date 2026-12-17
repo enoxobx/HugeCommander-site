@@ -4,7 +4,7 @@ alt: /KNOWN-ISSUES#english
 ---
 # HugeCommander — Problemi noti / Known issues
 
-Ultimo aggiornamento / Last updated: 17/12/2026 (versione / version 0.2.2)
+Ultimo aggiornamento / Last updated: 17/12/2026 (versione / version 0.2.3)
 
 - [Italiano](#italiano)
 - [English](#english)
