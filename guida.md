@@ -101,7 +101,8 @@ doppio clic li riporta a metà.
 - **Terminale (Ctrl+Maiusc+T):** già nella cartella del pannello; si sceglie in
   Impostazioni › Generale tra PowerShell 7 (predefinito, se installato), Windows
   PowerShell, Prompt dei comandi e Git Bash, e vale anche per le chat di Claude
-  Code. Si apre nella finestra scelta in Windows (Windows Terminal o la console);
+  Code. Si apre nella finestra scelta in Windows (Windows Terminal o la console), in Windows Terminal con il
+  profilo della shell, quindi con i suoi colori e il suo carattere;
   Ctrl+Alt+Maiusc+T lo apre come amministratore.
 - Ctrl+R ricarica (di solito non serve: le liste si aggiornano da sole).
 - Ctrl+H mostra o nasconde i file nascosti.
@@ -114,7 +115,9 @@ doppio clic li riporta a metà.
   ricevere, ● file cambiati), in basso l'ultimo commit del file selezionato.
   Alt+Maiusc+D confronta il file con com'è nell'ultimo commit; nel
   visualizzatore F3, Alt+B mostra chi ha scritto ogni riga e quando. Serve git
-  installato.
+  installato. Per sicurezza i segni non compaiono nelle unità di rete e nei
+  repository la cui configurazione farebbe eseguire a git un programma (per
+  esempio un archivio estratto con dentro un `.git` preparato apposta).
 
 Selezione: Spazio o Ins segnano un file, Ctrl+A tutti, Maiusc+frecce un
 intervallo. `+`, `-`, `*` del tastierino numerico selezionano un gruppo
@@ -129,8 +132,12 @@ intervallo. `+`, `-`, `*` del tastierino numerico selezionano un gruppo
   lascia una pillola nella barra di stato. Non sovrascrive mai senza chiedere.
   Due file con lo stesso nome nella stessa operazione (dalla vista piatta, da
   una ricerca salvata o dalle colonne) non finiscono uno sopra l'altro: il
-  secondo arriva come «nome (2)» e l'avviso finale lo dice.
-- **Cestino (F8, Canc):** i file vanno nel Cestino, con conferma.
+  secondo arriva come «nome (2)» e l'avviso finale lo dice. Spostando su un
+  altro disco si cancellano solo i file arrivati: quello che non si è potuto
+  copiare, o è comparso intanto, resta al suo posto.
+- **Cestino (F8, Canc):** i file vanno nel Cestino, con conferma. Una cartella
+  di rete o un disco rimovibile non hanno il Cestino: lì la conferma dice che
+  l'eliminazione è definitiva.
 - **Rinomina (F2 o Maiusc+F6):** seleziona il nome senza l'estensione.
 - **Attributi e date (Alt+A):** sola lettura, nascosto, sistema, archivio,
   data di modifica e di creazione dei file selezionati, anche dentro le
@@ -219,7 +226,8 @@ F4 apre il file nell'editor interno, anche dal visualizzatore F3 alla riga che
 mostra; Maiusc+F4 lo apre con l'editor esterno, che scegli in Impostazioni ›
 Generale (Notepad++, VS Code o qualsiasi programma; `%1` negli argomenti è il
 file). I comandi principali sono anche pulsanti in alto. Ctrl+S salva (la codifica e
-il fine riga restano quelli del file), Esc chiude e chiede se salvare. Se un
+il fine riga restano quelli del file; se il file ne mescola due, diventano tutti
+quello della prima riga, e lo dice l'intestazione), Esc chiude e chiede se salvare. Se un
 altro programma cambia il file mentre è aperto, senza modifiche qui viene
 ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
 
@@ -350,7 +358,9 @@ l'indice dei dischi si apre subito anche per un disco intero.
 - **Archivi:** Invio su un `.zip`, `.7z`, `.rar`, `.tar` o `.tar.gz` lo apre
   come una cartella, con l'anteprima; F5 copia fuori. Dentro un archivio non
   si scrive. Alt+F5 comprime: il formato segue il nome che scrivi (`.zip` se
-  non lo cambi). Alt+F9 estrae.
+  non lo cambi). Alt+F9 estrae. Se l'archivio è stato scaricato da internet,
+  anche i file che ne escono sono segnati come scaricati, così Windows e
+  Office li aprono con le stesse cautele.
 - **RAR:** si leggono (anche RAR5 e quelli divisi in parti, `.part1.rar` o
   `.r00`) con il lettore che Windows ha già; non si creano. I RAR con
   password non si aprono.
@@ -373,7 +383,10 @@ l'indice dei dischi si apre subito anche per un disco intero.
   rinomina, F7 crea una cartella, F8 elimina definitivamente (sul server non
   c'è un Cestino), F3 mostra una copia scaricata. La prima volta che ti colleghi
   a un server SFTP si conferma l'impronta della sua chiave; se poi cambia, il
-  programma non si collega e lo dice. Ctrl+Maiusc+F chiude il collegamento.
+  programma non si collega e lo dice. Lo stesso per un server FTPS con
+  «Accetta un certificato non valido»: si conferma l'impronta del certificato,
+  e se cambia la connessione è rifiutata. I file scaricati da un server sono
+  segnati come scaricati da internet. Ctrl+Maiusc+F chiude il collegamento.
 - **Preferiti:** Ctrl+D (1–9 per aprire, Canc per togliere; sotto i preferiti
   anche le ricerche salvate), oppure la stella nell'intestazione del pannello.
 
@@ -388,7 +401,8 @@ Chiavette, dischi USB e schede compaiono e spariscono da sole sotto
 - Se l'unità è in uso (da un'operazione in corso o da un altro programma), non
   viene rimossa e un avviso lo dice.
 - Se un'unità viene tolta, le schede che erano su di essa passano alla cartella Home.
-- Gli avvisi compaiono in un riquadro in basso a destra.
+- Gli avvisi compaiono in un riquadro in basso a destra e restano finché non
+  li chiudi (× o Esc); le altre notizie spariscono da sole dopo qualche secondo.
 
 ## Scorciatoie e legenda (F1)
 
@@ -439,11 +453,13 @@ dei file sul pulsante, il comando parte con quei file al posto della selezione.
 I nomi dei file sono sempre passati come testo: un nome con `&`, `%`, `;` o
 virgolette non può diventare un comando. Le variabili d'ambiente nel programma
 (`%WINDIR%\notepad.exe`) vengono espanse. Un programma scritto senza
-estensione (`build`) si cerca come fa Windows, nella cartella di avvio e poi
-nel `PATH`, e parte con il suo percorso completo: se è un file `.bat` o `.cmd`,
+cartella (`build`, `git.exe`) si cerca prima nel `PATH` e poi nella cartella di
+avvio, così un file con quel nome nella cartella aperta non prende il posto del
+programma vero, e parte con il suo percorso completo: se è un file `.bat` o `.cmd`,
 i nomi arrivano a cmd nella forma sicura per cmd. Se non si trova e un nome
 contiene `& | < > ^ % !`, il comando non parte e l'avviso chiede il percorso
-completo.
+completo. Un nome di file che comincia con `-` o `/` all'inizio di un parametro
+arriva come `.\-nome`, così il programma non lo scambia per un'opzione.
 
 I **pulsanti** stanno nella barra laterale, nella sezione «Pulsanti» sotto i
 Preferiti: il + della sezione apre la finestra dei comandi. Per il primo
@@ -501,6 +517,33 @@ I temi «Chiaro» e «Scuro» non si toccano: la prima modifica ne fa una copia.
 
 La lingua segue Windows (italiano o inglese); si cambia nelle impostazioni, dal
 prossimo avvio.
+
+## Accessibilità
+
+- **Tutto da tastiera.** Ogni comando ha un tasto: F1 li elenca, Ctrl+Maiusc+P
+  li cerca. Ciò che nella barra laterale si fa col mouse si fa anche in
+  **Ctrl+D**: aprire preferiti, ricerche salvate, schede salvate e server
+  (Invio), spostare un preferito (Alt+↑↓), rinominare una ricerca salvata
+  (F2), togliere (Canc). Il clic destro sull'intestazione delle colonne le
+  sposta, allarga e stringe senza trascinare.
+- **Contrasto.** Nei temi Chiaro e Scuro ogni testo si legge almeno a 4,5:1
+  (WCAG AA); l'editor dei temi avvisa quando un tema tuo scende sotto. La voce
+  scelta da tastiera ha una barra blu a sinistra.
+- **Contrasto elevato di Windows** (Impostazioni › Accessibilità › Temi a
+  contrasto): acceso, HugeCommander usa i colori di Windows al posto del tema.
+- **Dimensione del testo di Windows** (Impostazioni › Accessibilità ›
+  Dimensioni del testo): ingrandisce i testi dell'app, dal prossimo avvio.
+- **Non solo colori.** Nel confronto di cartelle un segno davanti al nome
+  (◆ solo da un lato, ▲ più recente, ▼ più vecchio, ≠ diverso; la barra di
+  stato dice cosa vuol dire quello del nome selezionato); nel confronto di file
+  un segno accanto al numero di riga e le parti diverse sottolineate; lo stato
+  git con le lettere.
+- **Animazioni.** Le GIF animate partono da sole solo se in Windows gli
+  «Effetti di animazione» sono accesi; Spazio o un clic le ferma e le avvia.
+- **Limite: gli screen reader.** Assistente vocale, NVDA e JAWS non leggono
+  ancora il contenuto della finestra (la libreria grafica non offre ancora a
+  Windows la descrizione dei suoi elementi). Leggono il titolo della finestra,
+  che dice la cartella attiva («Documenti — HugeCommander»).
 
 ## Dove sono i dati
 
