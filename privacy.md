@@ -39,7 +39,9 @@ file solo sul tuo computer:
   con cui Windows identifica il file (così le etichette lo seguono quando
   viene spostato). I file etichettati non vengono modificati.
 - `%APPDATA%\HugeCommander\known_hosts`: le chiavi pubbliche dei server SFTP
-  che hai accettato, per accorgersi se cambiano.
+  che hai accettato e l'impronta (SHA-256) dei certificati dei server FTPS
+  che hai accettato pur non essendo riconosciuti da Windows, per accorgersi
+  se cambiano.
 - `%APPDATA%\HugeCommander\crash.log`: solo se il programma si chiude per un
   errore, il messaggio dell'errore e il punto del programma in cui è
   avvenuto. Resta sul tuo computer: lo invii tu, se vuoi, quando segnali un
@@ -57,6 +59,12 @@ file solo sul tuo computer:
 - `%TEMP%\explorer-archive`: le copie dei file che apri da un archivio; da
   un archivio con password la copia non è cifrata. La password dell'archivio
   invece resta solo in memoria finché il programma è aperto.
+- `%TEMP%\explorer-git`: la versione dell'ultimo commit (HEAD) di un file
+  che confronti con «Confronta con HEAD».
+
+Le copie in `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` e
+`%TEMP%\explorer-git` vengono cancellate all'avvio del programma quando
+hanno più di un giorno.
 
 **Cosa legge da altri programmi.** Se presenti, HugeCommander legge (senza
 modificarli) le scorciatoie di Total Commander (`%APPDATA%\GHISLER\wincmd.ini`)
@@ -74,8 +82,8 @@ Impostazioni › Claude Code e confermi, lasciando il file com'era in
 
 **Come cancellare i dati.** Disinstallando HugeCommander dal Microsoft Store,
 o cancellando le cartelle `%APPDATA%\HugeCommander`,
-`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote` e `%TEMP%\explorer-archive`; le password
-ricordate si tolgono dal Gestore credenziali di Windows.
+`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` e
+`%TEMP%\explorer-git`; le password ricordate si tolgono dal Gestore credenziali di Windows.
 
 **Contatti.** Per domande su questa informativa: supporto@ESEMPIO-DA-DEFINIRE
 
@@ -108,7 +116,9 @@ your computer only:
   to identify the file (so the tags follow it when it is moved). The tagged
   files themselves are not changed.
 - `%APPDATA%\HugeCommander\known_hosts`: the public keys of the SFTP
-  servers you accepted, to notice if they change.
+  servers you accepted and the fingerprint (SHA-256) of the FTPS server
+  certificates you accepted although Windows does not recognize them, to
+  notice if they change.
 - `%APPDATA%\HugeCommander\crash.log`: only if the program closes because of
   an error, the error message and where in the program it happened. It stays
   on your computer: you send it yourself, if you wish, when reporting a
@@ -126,6 +136,12 @@ your computer only:
 - `%TEMP%\explorer-archive`: copies of the files you open from an archive;
   from a password-protected archive the copy is not encrypted. The archive's
   password instead stays only in memory while the program is open.
+- `%TEMP%\explorer-git`: the last-commit (HEAD) version of a file you
+  compare with "Compare with HEAD".
+
+The copies in `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` and
+`%TEMP%\explorer-git` are deleted when the program starts, once they are
+more than a day old.
 
 **What it reads from other programs.** If present, HugeCommander reads
 (without changing them) the Total Commander shortcuts
@@ -143,7 +159,7 @@ Settings › Claude Code and confirm, keeping the file as it was in
 
 **How to delete the data.** Uninstall HugeCommander from the Microsoft Store,
 or delete the folders `%APPDATA%\HugeCommander`,
-`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote` and `%TEMP%\explorer-archive`; remembered
-passwords are removed from Windows' Credential Manager.
+`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` and
+`%TEMP%\explorer-git`; remembered passwords are removed from Windows' Credential Manager.
 
 **Contact.** For questions about this policy: supporto@ESEMPIO-DA-DEFINIRE

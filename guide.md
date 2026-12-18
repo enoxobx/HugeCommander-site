@@ -94,8 +94,9 @@ middle.
 - **Terminal (Ctrl+Shift+T):** already in the pane's folder; Settings › General
   chooses PowerShell 7 (the default, when installed), Windows PowerShell, the
   Command Prompt or Git Bash, also for Claude Code chats. It opens in the window
-  chosen in Windows (Windows Terminal or the console); Ctrl+Alt+Shift+T opens it
-  as administrator.
+  chosen in Windows (Windows Terminal or the console), in Windows Terminal with the
+  shell's profile, so its colors and font; Ctrl+Alt+Shift+T opens it as
+  administrator.
 - Ctrl+R reloads (usually not needed: lists update by themselves).
 - Ctrl+H shows or hides hidden files.
 - Ctrl+F3, Ctrl+F4, Ctrl+F5, Ctrl+F6 sort by name, extension, date, size.
@@ -106,7 +107,9 @@ middle.
   branch (↑ commits to push, ↓ to pull, ● files changed), the status bar the
   last commit of the selected file. Alt+Shift+D compares the file with the
   last commit; in the F3 viewer, Alt+B shows who wrote each line and when.
-  Needs git installed.
+  Needs git installed. For safety the letters do not appear on network drives
+  and in repositories whose configuration would make git run a program (for
+  example an extracted archive holding a crafted `.git`).
 
 Selection: Space or Insert marks a file, Ctrl+A all, Shift+arrows a range.
 Numpad `+`, `-`, `*` select a group (`*.txt`), deselect it, invert the
@@ -121,8 +124,11 @@ selection; Esc clears the selection.
   It never overwrites without asking. Two files with the same name in the
   same operation (from the flat view, a saved search or the columns) never
   land on each other: the second arrives as "name (2)" and the final notice
-  says so.
+  says so. Moving to another drive deletes only the files that arrived:
+  whatever could not be copied, or appeared meanwhile, stays where it was.
 - **Recycle Bin (F8, Delete):** files go to the Recycle Bin, with a confirmation.
+  A network folder or a removable drive has no Recycle Bin: there the
+  confirmation says the delete is permanent.
 - **Rename (F2 or Shift+F6):** selects the name without the extension.
 - **Attributes and dates (Alt+A):** read-only, hidden, system, archive,
   modified and created dates of the selected files, also inside subfolders.
@@ -207,7 +213,8 @@ F4 opens the file in the built-in editor, also from the F3 viewer at the line
 it shows; Shift+F4 opens it with the external editor, chosen in Settings ›
 General (Notepad++, VS Code or any program; `%1` in the arguments is the
 file). The main commands are also buttons at the top. Ctrl+S saves (keeping
-the file's encoding and line breaks), Esc closes and asks whether to save. If
+the file's encoding and line breaks; a file that mixes two kinds gets the first
+line's everywhere, and the header says so), Esc closes and asks whether to save. If
 another program changes the file while it is open, it is reloaded on its own
 when there are no changes here; with changes a notice asks whether to keep
 them or reload.
@@ -333,7 +340,9 @@ the drive index it opens at once, even for a whole drive.
 - **Archives:** Enter on a `.zip`, `.7z`, `.rar`, `.tar` or `.tar.gz` opens it
   like a folder, with preview; F5 copies out. Nothing can be written inside an
   archive. Alt+F5 packs: the format follows the name you type (`.zip` unless
-  you change it). Alt+F9 extracts.
+  you change it). Alt+F9 extracts. If the archive was downloaded from the
+  internet, the files that come out of it are marked as downloaded too, so
+  Windows and Office open them with the same care.
 - **RAR:** read (RAR5 and archives split in parts, `.part1.rar` or `.r00`,
   too) with the reader Windows already has; not created. RAR files with a
   password do not open.
@@ -356,7 +365,10 @@ the drive index it opens at once, even for a whole drive.
   renames, F7 creates a folder, F8 deletes permanently (a server has no Recycle
   Bin), F3 shows a downloaded copy. The first time you connect to an SFTP
   server you confirm its key fingerprint; if it later changes, the program
-  refuses to connect and says so. Ctrl+Shift+F disconnects.
+  refuses to connect and says so. The same for an FTPS server with "Accept an
+  invalid certificate": you confirm the certificate's fingerprint, and if it
+  changes the connection is refused. Files downloaded from a server are marked
+  as downloaded from the internet. Ctrl+Shift+F disconnects.
 - **Favorites:** Ctrl+D (1–9 to open, Delete to remove; the saved searches are
   listed below the favorites), or the star in the pane header.
 
@@ -371,7 +383,8 @@ USB sticks, USB disks and cards appear and disappear by themselves under
 - If the drive is in use (by a running operation or another program), it is not
   removed and a notice says so.
 - If a drive is removed, the tabs that were on it move to the Home folder.
-- Notices appear in a box at the bottom right.
+- Notices appear in a box at the bottom right; warnings stay until you close
+  them (× or Esc), other news goes away by itself after a few seconds.
 
 ## Shortcuts and legend (F1)
 
@@ -422,12 +435,14 @@ selection.
 
 File names are always passed as text: a name with `&`, `%`, `!`, `;` or
 quotes cannot become a command. Environment variables in the program
-(`%WINDIR%\notepad.exe`) are expanded. A program written without extension
-(`build`) is looked for as Windows does, in the start folder and then in
-`PATH`, and starts by its full path: if it is a `.bat` or `.cmd` file, the
+(`%WINDIR%\notepad.exe`) are expanded. A program written without a folder
+(`build`, `git.exe`) is looked for in `PATH` first and then in the start
+folder, so a file of that name in the open folder cannot stand in for the real
+program, and starts by its full path: if it is a `.bat` or `.cmd` file, the
 names reach cmd in the form safe for cmd. If it is not found and a name
 contains `& | < > ^ % !`, the command does not start and the notice asks for
-the full path.
+the full path. A file name starting with `-` or `/` at the start of a parameter
+arrives as `.\-name`, so the program does not take it for an option.
 
 The **buttons** sit in the sidebar, in the "Buttons" section under the
 Favorites: the section's + opens the commands dialog. For the first button: +,
@@ -484,6 +499,32 @@ imported; "From VS Code…" imports the themes of the installed VS Code. The
 
 The language follows Windows (Italian or English); change it in the settings, from
 the next start.
+
+## Accessibility
+
+- **Everything from the keyboard.** Every command has a key: F1 lists them,
+  Ctrl+Shift+P searches them. What the sidebar does with the mouse is also in
+  **Ctrl+D**: open favorites, saved searches, saved tabs and servers (Enter),
+  move a favorite (Alt+↑↓), rename a saved search (F2), remove (Del). A right
+  click on the column headers moves, widens and narrows columns without
+  dragging.
+- **Contrast.** In the Light and Dark themes every text reads at 4.5:1 at
+  least (WCAG AA); the theme editor warns when one of your themes goes below.
+  The item chosen with the keys has a blue bar on its left.
+- **Windows high contrast** (Settings › Accessibility › Contrast themes): when
+  it is on, HugeCommander uses Windows' colors instead of its theme.
+- **Windows text size** (Settings › Accessibility › Text size): makes the
+  app's text bigger, from the next start.
+- **Not by color alone.** In a folder comparison a sign before the name
+  (◆ only on one side, ▲ newer, ▼ older, ≠ different; the status bar says
+  what the selected name's sign means); in a file comparison a sign by the
+  line number and the differing parts underlined; git status as letters.
+- **Animations.** Animated GIFs play by themselves only if Windows'
+  "Animation effects" are on; Space or a click stops and starts them.
+- **Limit: screen readers.** Narrator, NVDA and JAWS cannot read the window's
+  content yet (the graphics library does not describe its elements to Windows
+  yet). They read the window title, which names the active folder
+  ("Documents — HugeCommander").
 
 ## Where your data is
 

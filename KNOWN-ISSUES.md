@@ -4,7 +4,7 @@ alt: /KNOWN-ISSUES#english
 ---
 # HugeCommander — Problemi noti / Known issues
 
-Ultimo aggiornamento / Last updated: 17/12/2026 (versione / version 0.2.3)
+Ultimo aggiornamento / Last updated: 18/12/2026 (versione / version 0.2.4)
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -42,6 +42,18 @@ password funzionano.
 **Video HEVC, AV1, VP9 e audio Ogg.** Li riproduce Windows: servono le
 estensioni gratuite del Microsoft Store, e l'anteprima dice quale.
 
+**Lettori di schermo.** Narrator, NVDA e JAWS leggono solo il titolo della
+finestra: la libreria grafica usata non espone ancora l'interfaccia a Windows.
+Contrasto elevato, dimensione del testo di Windows e uso da tastiera invece
+funzionano.
+
+**Testo di Windows molto grande.** Sopra il 175% in «Dimensione testo» il
+testo può uscire dai pulsanti più piccoli.
+
+**Git LFS: nessuno stato git.** Un repository con Git LFS ha nella sua
+configurazione un filtro che fa eseguire programmi: per sicurezza
+HugeCommander non legge più lo stato git di quei repository.
+
 Per segnalare un problema: «Segnala un problema» nelle impostazioni del
 programma (Ctrl+,).
 
@@ -75,5 +87,16 @@ created. Password-protected zip and 7z work.
 
 **HEVC, AV1, VP9 video and Ogg audio.** Windows plays them: they need the free
 extensions from the Microsoft Store, and the preview says which one.
+
+**Screen readers.** Narrator, NVDA and JAWS read only the window title: the
+graphics library the app uses does not expose its interface to Windows yet.
+High Contrast, Windows text size and keyboard use do work.
+
+**Very large Windows text.** Above 175% in "Text size", text can overflow the
+smallest buttons.
+
+**Git LFS: no git status.** A repository with Git LFS has a filter in its
+configuration that runs programs: for safety HugeCommander no longer reads the
+git status of those repositories.
 
 To report a problem: "Report a problem" in the program's settings (Ctrl+,).
