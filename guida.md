@@ -492,8 +492,9 @@ in tutte le aree, anche per ramo; Invio riprende la chat nel terminale
 (`claude --resume`), la prima riga apre una chat nuova nella cartella. Le chat sono lette da
 `%USERPROFILE%\.claude\projects` senza modificarle. Canc sposta nel Cestino la
 chat scelta, dopo una conferma: il suo file, la cartella accanto con lo stesso
-nome (spesso la parte più pesante) e la sua cronologia dei file. Una chat
-scritta negli ultimi 5 minuti non si sposta, perché può essere ancora aperta.
+nome (spesso la parte più pesante) e la sua cronologia dei file. Per spostarne
+più di una si selezionano con Maiusc+↑↓, come i file. Una chat scritta negli
+ultimi 5 minuti non si sposta, perché può essere ancora aperta.
 
 In Impostazioni › Claude Code si sceglie il colore del contatore e si cambiano
 alcune impostazioni di Claude Code: per quanto tiene le chat del terminale, la
