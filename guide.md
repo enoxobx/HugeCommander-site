@@ -474,8 +474,9 @@ Enter resumes the chat in the terminal (`claude --resume`), the first row starts
 a new chat in the folder. The chats are read from `%USERPROFILE%\.claude\projects`
 without changing them. Del moves the chosen chat to the Recycle Bin, after a
 confirmation: its file, the folder beside it with the same name (often the
-larger part) and its file history. A chat written to in the last 5 minutes is
-not moved, as it may still be open.
+larger part) and its file history. To move more than one, select them with
+Shift+↑↓, as with files. A chat written to in the last 5 minutes is not moved,
+as it may still be open.
 
 Settings › Claude Code sets the color of the counter and changes a few of
 Claude Code's own settings: how long it keeps terminal chats, the language of
