@@ -10,7 +10,8 @@ con quali tasti. Tutte le scorciatoie si vedono con F1.
 
 ## Primi passi
 
-All'avvio si riapre la sessione dell'ultima volta: pannelli, schede e cartelle.
+All'avvio si riapre la sessione dell'ultima volta: pannelli, schede, cartelle e
+dimensione della finestra.
 Si lavora con due pannelli affiancati. Tab passa da un pannello all'altro. F5
 copia e F6 sposta nell'altro pannello, F7 crea una cartella, F8 o Canc mandano
 nel Cestino. Se arrivi da Total Commander, le tue scorciatoie vengono importate
@@ -21,7 +22,8 @@ da sole.
 Da due a quattro pannelli, ognuno con le sue schede. Cinque disposizioni:
 Alt+1 singolo, Alt+2 due affiancati, Alt+3 due sovrapposti, Alt+4 uno grande e
 due, Alt+5 griglia 2×2. Alt+0 apre la scelta. I divisori si trascinano; un
-doppio clic li riporta a metà.
+doppio clic li riporta a metà. Anche il bordo della barra laterale si
+trascina; un doppio clic la riporta alla larghezza standard.
 
 - Ctrl+T nuova scheda, Ctrl+W chiude, Ctrl+Tab e Ctrl+Maiusc+Tab cambiano scheda.
 - Ctrl+U scambia i due pannelli.
@@ -113,6 +115,7 @@ doppio clic li riporta a metà.
   cartella con modifiche dentro ha un punto, i file ignorati sono in grigio.
   Nell'intestazione del pannello c'è il ramo (↑ commit da inviare, ↓ da
   ricevere, ● file cambiati), in basso l'ultimo commit del file selezionato.
+  Tutto si aggiorna da solo, anche dopo un comando git dato in un terminale.
   Alt+Maiusc+D confronta il file con com'è nell'ultimo commit; nel
   visualizzatore F3, Alt+B mostra chi ha scritto ogni riga e quando. Serve git
   installato. Per sicurezza i segni non compaiono nelle unità di rete e nei
@@ -241,12 +244,30 @@ ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
   dall'ultimo commit (verde aggiunte, arancione modificate, rossa dove ne
   mancano).
 - Alt+W manda a capo le righe lunghe.
+- **Markdown:** nei file .md i pulsanti Testo, Affiancati e Vista (o
+  Ctrl+Maiusc+V) mostrano il documento impaginato, che segue quello che scrivi.
+  Un collegamento a un'altra nota la apre; le immagini su internet non vengono
+  scaricate. In Impostazioni › Generale scegli come si aprono.
+- **Finestra a parte:** «Stacca» o Ctrl+Maiusc+N porta l'editor in una sua
+  finestra, una per ogni file. Restano aperte anche se chiudi quella
+  principale, e chiedono se salvare prima di chiudersi. In Impostazioni ›
+  Generale, «Editor in una finestra a parte» le apre sempre così.
 
 ## Anteprima
 
 - **Ctrl+Q:** anteprima nell'altro pannello, aggiornata mentre ti muovi.
   Ctrl+→ (o un clic) sposta le frecce sull'anteprima; Esc, Tab o Ctrl+← tornano alla lista.
 - **F3:** anteprima a tutta finestra. N e P: file successivo e precedente. Esc chiude.
+- **Immagini:** la rotellina ingrandisce nel punto del mouse e trascinando ci
+  si sposta; **+** e **−** ingrandiscono e riducono, le frecce spostano, **0**
+  la mostra intera, **1** (o doppio clic) a grandezza reale. Il doppio clic
+  su una ingrandita la rimette intera. In basso a destra c'è la percentuale.
+- **In una finestra a parte:** Ctrl+Maiusc+N, o il pulsante in alto a destra
+  nell'anteprima. Se ne possono tenere aperte quante si vuole, una per file,
+  e restano anche chiudendo la finestra principale. N e P cambiano file, F4
+  lo apre nell'editor, Esc chiude; le azioni rapide restano nella finestra
+  principale. In Impostazioni › Visualizzatore, «Visualizzatore in una
+  finestra a parte» fa aprire F3 sempre così.
 - Alt+W manda a capo le righe lunghe. Si vedono codice, CSV, immagini e file
   binari (esadecimale). Nell'anteprima il testo si seleziona e Ctrl+C lo copia.
 - **PDF:** le pagine vere, una alla volta, intere o larghe quanto l'anteprima
@@ -299,7 +320,7 @@ ricaricato da solo; con modifiche un avviso chiede se tenerle o ricaricare.
   - Ctrl+Z mette nel Cestino i file creati. In Impostazioni › Visualizzatore:
     la qualità dei JPEG creati e se i file nuovi vanno accanto all'originale
     o nella cartella dell'altro pannello.
-- **Dettagli (Alt+Maiusc+P, o «…» › Pannello dei dettagli):** nell'altro
+- **Dettagli (Alt+Maiusc+P o Alt+Invio, o «…» › Pannello dei dettagli):** nell'altro
   pannello, al posto dell'anteprima, le proprietà del file selezionato:
   nome, tipo, dimensione, date e attributi, poi quelle di Windows divise in
   gruppi come in Esplora risorse › Proprietà › Dettagli, con i nomi di
@@ -356,15 +377,21 @@ l'indice dei dischi si apre subito anche per un disco intero.
 ## Archivi, rete e preferiti
 
 - **Archivi:** Invio su un `.zip`, `.7z`, `.rar`, `.tar` o `.tar.gz` lo apre
-  come una cartella, con l'anteprima; F5 copia fuori. Dentro un archivio non
-  si scrive. Alt+F5 comprime: il formato segue il nome che scrivi (`.zip` se
+  come una cartella, con l'anteprima; F5 copia fuori. Alt+F5 comprime: il formato segue il nome che scrivi (`.zip` se
   non lo cambi). Alt+F9 estrae. Se l'archivio è stato scaricato da internet,
   anche i file che ne escono sono segnati come scaricati, così Windows e
   Office li aprono con le stesse cautele.
+- **Modificare un archivio:** in un `.zip`, `.7z`, `.tar` o `.tar.gz` aperto
+  come cartella, F5 dall'altro pannello (o Ctrl+V, o trascinando) copia i file
+  dentro, F7 crea una cartella, F2 rinomina, F8 elimina. Dentro un archivio
+  non c'è il Cestino e Ctrl+Z non annulla: F8 lo chiede prima. L'archivio
+  viene riscritto accanto e sostituito solo alla fine: se annulli o qualcosa
+  va storto, resta com'era (serve spazio libero per una copia). I file
+  aggiunti a un archivio con password prendono la stessa password. Spostare
+  (F6) dentro o fuori non si può: copia, poi elimina.
 - **RAR:** si leggono (anche RAR5 e quelli divisi in parti, `.part1.rar` o
-  `.r00`) con il lettore che Windows ha già; non si creano. I RAR con
-  password non si aprono.
-- **Archivi con password:** zip e 7z protetti da password si aprono, si
+  `.r00`) con il lettore che Windows ha già; non si creano.
+- **Archivi con password:** zip, 7z e RAR protetti da password si aprono, si
   vedono in anteprima e si estraggono: la prima volta compare la finestra
   «Archivio protetto da password»; se la password è sbagliata lo dice e puoi
   riprovare. La password resta in memoria finché l'app è aperta, mai su
@@ -492,9 +519,34 @@ in tutte le aree, anche per ramo; Invio riprende la chat nel terminale
 (`claude --resume`), la prima riga apre una chat nuova nella cartella. Le chat sono lette da
 `%USERPROFILE%\.claude\projects` senza modificarle. Canc sposta nel Cestino la
 chat scelta, dopo una conferma: il suo file, la cartella accanto con lo stesso
-nome (spesso la parte più pesante) e la sua cronologia dei file. Per spostarne
-più di una si selezionano con Maiusc+↑↓, come i file. Una chat scritta negli
-ultimi 5 minuti non si sposta, perché può essere ancora aperta.
+nome (spesso la parte più pesante), la sua cronologia dei file e i suoi file
+temporanei. Per spostarne più di una si selezionano con Maiusc+↑↓, come i file;
+Ins o Ctrl+clic ne aggiunge o toglie una, Esc le deseleziona tutte. Una chat
+scritta negli ultimi 5 minuti non si sposta, perché può essere ancora aperta.
+
+Ctrl+P, o la puntina a destra della riga, fissa una chat: resta nel gruppo
+«Fissate» in cima all'elenco, da qualsiasi cartella lo apri. Ctrl+E, o la
+scatola, la archivia: passa nel gruppo «Archiviate» in fondo, chiuso, e non
+conta più nel ✦; la ricerca la trova lo stesso. Lo stesso tasto la rimette nella
+sua area. Con più chat selezionate valgono per tutte. È un ordine solo di
+HugeCommander: i file delle chat non cambiano.
+
+**Immagini e video della chat.** F3 su una chat dell'elenco, o l'icona a destra
+della riga, apre una finestra con le immagini, i video e gli audio di cui Claude
+ha scritto il percorso completo, o che ha inviato. Parte dall'ultimo e passa da
+sola ai nuovi mentre Claude lavora: puoi tenerla accanto al terminale. N e P
+scorrono tutti i file; se ne guardi uno precedente, uno ingrandito o un video in
+corso, resta lì. Un'immagine rifatta con lo stesso nome si aggiorna. I file sui
+server di rete (`\\server\…`) non compaiono. Per l'ultima chat del progetto c'è
+anche il comando nella palette (Ctrl+Maiusc+P).
+
+Dal terminale la apre `HugeCommander.exe --chat <id della chat>`, nella finestra
+già aperta se c'è.
+
+«Pulisci i resti delle chat cancellate», nella palette dei comandi
+(Ctrl+Maiusc+P), cerca i file temporanei e la cronologia dei file di chat che
+non ci sono più, dice quante cartelle sono e quanto occupano e, dopo una
+conferma, le sposta nel Cestino. Lascia stare quelle toccate nell'ultimo giorno.
 
 In Impostazioni › Claude Code si sceglie il colore del contatore e si cambiano
 alcune impostazioni di Claude Code: per quanto tiene le chat del terminale, la
@@ -506,7 +558,9 @@ rimette. «Apri settings.json» apre il file nell'editor per tutto il resto.
 ## Impostazioni, tema e lingua
 
 **Ctrl+,** apre le impostazioni (anche l'ingranaggio nella barra): ↑↓ scelgono,
-Ctrl+↑↓ cambiano sezione, ← → cambiano il valore, Spazio o Invio attivano. Le
+Ctrl+↑↓ cambiano sezione, ← → cambiano il valore, Spazio o Invio attivano. Se i
+valori sono più di tre stanno in una tendina: Spazio o Invio la apre, ↑↓
+scelgono, Invio conferma, Esc la chiude senza cambiare. Le
 modifiche valgono subito. Ctrl+Maiusc+L passa da tema Sistema a Chiaro a Scuro.
 
 **Aspetto:** scegli quale tema usare quando Windows è chiaro e quale quando è
@@ -541,10 +595,13 @@ prossimo avvio.
   git con le lettere.
 - **Animazioni.** Le GIF animate partono da sole solo se in Windows gli
   «Effetti di animazione» sono accesi; Spazio o un clic le ferma e le avvia.
-- **Limite: gli screen reader.** Assistente vocale, NVDA e JAWS non leggono
-  ancora il contenuto della finestra (la libreria grafica non offre ancora a
-  Windows la descrizione dei suoi elementi). Leggono il titolo della finestra,
-  che dice la cartella attiva («Documenti — HugeCommander»).
+- **Screen reader** (Assistente vocale, NVDA, JAWS). HugeCommander descrive a
+  Windows ciò che c'è nella finestra: muovendosi con i tasti si sente la voce
+  scelta. Di un file: il nome, le colonne visibili, se è selezionato, lo stato
+  git e il segno del confronto; dei pulsanti il nome e il tasto; delle finestre
+  di dialogo il testo e gli errori; di editor, F3 e confronti la riga. Gli
+  avvisi e la barra di stato si annunciano da soli. Non si leggono il testo
+  dentro le immagini e le pagine dei PDF.
 
 ## Dove sono i dati
 
@@ -569,8 +626,10 @@ Il file resta sul tuo computer: allegalo tu, se vuoi, quando segnali il problema
 | Ctrl+M | Rinomina multipla |
 | Ctrl+Z | Annulla l'ultima operazione |
 | Ctrl+Q / F3 | Anteprima nel pannello / a tutta finestra |
+| Ctrl+Maiusc+N nell'anteprima | La apre in una finestra a parte |
+| + · − · 0 · 1 nell'anteprima | Immagini: ingrandisci · riduci · intera · grandezza reale |
 | Spazio · ← → · ↑↓ · M nell'anteprima | Audio e video: riproduci/pausa · 5 secondi · volume · muto |
-| Alt+Maiusc+P | Pannello dei dettagli (proprietà del file) |
+| Alt+Maiusc+P, Alt+Invio | Pannello dei dettagli (proprietà del file) |
 | Alt+F7 | Cerca (anche `doppi:` per i file doppi) |
 | Ctrl+Maiusc+U | Spazio occupato |
 | Maiusc+F2 | Confronta cartelle |

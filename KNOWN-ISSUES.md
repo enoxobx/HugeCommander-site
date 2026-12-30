@@ -4,7 +4,7 @@ alt: /KNOWN-ISSUES#english
 ---
 # HugeCommander — Problemi noti / Known issues
 
-Ultimo aggiornamento / Last updated: 23/12/2026 (versione / version 0.2.5)
+Ultimo aggiornamento / Last updated: 30/12/2026 (prossima versione / next version)
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -19,10 +19,6 @@ mentre scrivi in Claude. Il formato dei file delle chat non è pubblico: se
 Claude Code lo cambia, l'elenco può restare vuoto finché HugeCommander non si
 aggiorna.
 
-**Git: la lettera di stato non segue i comandi dati fuori.** Dopo un
-`git add` o un `git commit` dati da un terminale, la lettera accanto ai file
-resta quella di prima finché la cartella non viene ricaricata (Ctrl+R).
-
 **Lettore di schede USB: espellere la scheda toglie il lettore.** Con un
 lettore di schede collegato via USB, «Rimuovi in sicurezza» sulla scheda
 scollega l'intero lettore, come fa la «Rimozione sicura dell'hardware» di
@@ -35,24 +31,28 @@ dello Store non può riavviarsi da sola come amministratore: quando un file
 protetto non si copia o non si cancella, usa la versione zip oppure Esplora
 file.
 
-**RAR con password.** I RAR si leggono con il lettore che Windows ha già, che
-non apre quelli protetti da password; i RAR non si creano. Zip e 7z con
-password funzionano.
+**Archivi.** I RAR si leggono, anche con password, ma non si creano e non si
+modificano. Dentro uno zip, 7z o tar Ctrl+Z non annulla e F6 non sposta: copia,
+poi elimina. Per modificarne uno serve spazio libero per una sua copia.
 
 **Video HEVC, AV1, VP9 e audio Ogg.** Li riproduce Windows: servono le
 estensioni gratuite del Microsoft Store, e l'anteprima dice quale.
 
-**Lettori di schermo.** Narrator, NVDA e JAWS leggono solo il titolo della
-finestra: la libreria grafica usata non espone ancora l'interfaccia a Windows.
-Contrasto elevato, dimensione del testo di Windows e uso da tastiera invece
-funzionano.
+**Lettori di schermo.** La finestra ora si descrive a Windows, ma l'uso con
+Assistente vocale, NVDA e JAWS è nuovo e poco provato: se qualcosa non si legge o
+si legge male, segnalalo. Non si leggono il testo dentro le immagini e le pagine
+dei PDF.
+
+**Finestre a parte e tema.** Se chiudi la finestra principale, editor e
+visualizzatore rimasti aperti non seguono più il passaggio di Windows da chiaro a
+scuro: basta riaprirli.
 
 **Testo di Windows molto grande.** Sopra il 175% in «Dimensione testo» il
 testo può uscire dai pulsanti più piccoli.
 
-**Git LFS: nessuno stato git.** Un repository con Git LFS ha nella sua
-configurazione un filtro che fa eseguire programmi: per sicurezza
-HugeCommander non legge più lo stato git di quei repository.
+**Git: nessuno stato con filtri propri.** Un repository la cui configurazione
+fa eseguire programmi (filtri diversi da quello standard di Git LFS) resta senza
+stato git, per sicurezza.
 
 Per segnalare un problema: «Segnala un problema» nelle impostazioni del
 programma (Ctrl+,).
@@ -66,10 +66,6 @@ and the list refresh when the folder changes or with Ctrl+R, not while you
 write in Claude. The chat files' format is not public: if Claude Code changes
 it, the list may stay empty until HugeCommander is updated.
 
-**Git: the status letter does not follow commands run elsewhere.** After a
-`git add` or `git commit` run in a terminal, the letter next to the files stays
-as it was until the folder is reloaded (Ctrl+R).
-
 **USB card reader: ejecting the card removes the reader.** With a card reader
 connected over USB, "Safely remove" on the card disconnects the whole reader,
 as Windows' "Safely Remove Hardware" does: plug it in again to use it. Under
@@ -81,22 +77,26 @@ evaluation.
 cannot restart itself as administrator: when a protected file cannot be copied
 or deleted, use the zip version or File Explorer.
 
-**Password-protected RAR files.** RAR files are read with the reader Windows
-already has, which does not open password-protected ones; RAR files are not
-created. Password-protected zip and 7z work.
+**Archives.** RAR files are read, also with a password, but not created or
+changed. Inside a zip, 7z or tar Ctrl+Z does not undo and F6 does not move: copy,
+then delete. Changing one needs free space for a copy of it.
 
 **HEVC, AV1, VP9 video and Ogg audio.** Windows plays them: they need the free
 extensions from the Microsoft Store, and the preview says which one.
 
-**Screen readers.** Narrator, NVDA and JAWS read only the window title: the
-graphics library the app uses does not expose its interface to Windows yet.
-High Contrast, Windows text size and keyboard use do work.
+**Screen readers.** The window now describes itself to Windows, but use with
+Narrator, NVDA and JAWS is new and little tested: if something is not read, or
+read wrong, please report it. Text inside images and PDF pages is not read.
+
+**Windows of their own and theme.** Once the main window is closed, the editors
+and viewers still open no longer follow Windows' change from light to dark: open
+them again.
 
 **Very large Windows text.** Above 175% in "Text size", text can overflow the
 smallest buttons.
 
-**Git LFS: no git status.** A repository with Git LFS has a filter in its
-configuration that runs programs: for safety HugeCommander no longer reads the
-git status of those repositories.
+**Git: no status with filters of your own.** A repository whose configuration
+runs programs (filters other than the standard Git LFS one) has no git status, for
+safety.
 
 To report a problem: "Report a problem" in the program's settings (Ctrl+,).

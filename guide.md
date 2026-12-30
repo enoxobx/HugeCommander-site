@@ -11,7 +11,8 @@ does and which keys to use. Press F1 at any time to see all shortcuts.
 
 ## Getting started
 
-At startup the app reopens your last session: panes, tabs and folders. You work
+At startup the app reopens your last session: panes, tabs, folders and window
+size. You work
 with two panes side by side. Tab switches between them. F5 copies and F6 moves
 to the other pane, F7 creates a folder, F8 or Delete sends to the Recycle Bin.
 If you come from Total Commander, your shortcuts are imported automatically.
@@ -21,7 +22,8 @@ If you come from Total Commander, your shortcuts are imported automatically.
 Two to four panes, each with its own tabs. Five layouts: Alt+1 single, Alt+2
 two side by side, Alt+3 two stacked, Alt+4 one large and two, Alt+5 2×2 grid.
 Alt+0 opens the picker. Drag the dividers; double-click one to reset it to the
-middle.
+middle. The sidebar's border drags too; a double click goes back to its
+standard width.
 
 - Ctrl+T new tab, Ctrl+W closes it, Ctrl+Tab and Ctrl+Shift+Tab switch tabs.
 - Ctrl+U swaps the two panes.
@@ -105,7 +107,8 @@ middle.
   U untracked, A added, R renamed, D deleted, ! conflict; a folder with changes
   inside gets a dot, ignored files are greyed. The pane header shows the
   branch (↑ commits to push, ↓ to pull, ● files changed), the status bar the
-  last commit of the selected file. Alt+Shift+D compares the file with the
+  last commit of the selected file. All of it updates by itself, also after a
+  git command given in a terminal. Alt+Shift+D compares the file with the
   last commit; in the F3 viewer, Alt+B shows who wrote each line and when.
   Needs git installed. For safety the letters do not appear on network drives
   and in repositories whose configuration would make git run a program (for
@@ -227,12 +230,29 @@ them or reload.
 - **Git:** left of the line numbers a bar marks the lines changed since the
   last commit (green added, orange modified, red where lines are missing).
 - Alt+W wraps long lines.
+- **Markdown:** in .md files the Text, Side by side and View buttons (or
+  Ctrl+Shift+V) show the document laid out, following what you type. A link to
+  another note opens it; images on the internet are not downloaded. In
+  Settings › General you choose how they open.
+- **A window of its own:** "Detach" or Ctrl+Shift+N moves the editor to its own
+  window, one for each file. They stay open when you close the main one, and
+  ask whether to save before closing. In Settings › General, "Editor in a
+  window of its own" always opens them that way.
 
 ## Preview
 
 - **Ctrl+Q:** preview in the other pane, updated as you move. Ctrl+→ (or a
   click) sends the arrow keys to the preview; Esc, Tab or Ctrl+← go back to the list.
 - **F3:** full-window preview. N and P: next and previous file. Esc closes.
+- **Images:** the wheel zooms where the mouse is and dragging moves around;
+  **+** and **−** zoom in and out, the arrow keys move, **0** shows it whole,
+  **1** (or a double click) at its real size. A double click on an enlarged
+  one shows it whole again. The percentage is at the bottom right.
+- **In its own window:** Ctrl+Shift+N, or the button at the top right of the
+  preview. Keep as many open as you like, one per file; they stay even when
+  the main window closes. N and P change file, F4 opens it in the editor, Esc
+  closes; quick actions stay in the main window. In Settings › Viewer,
+  «Viewer in a window of its own» makes F3 always open this way.
 - Alt+W wraps long lines. You can view code, CSV, images and binary files
   (hex). In the preview, text can be selected and Ctrl+C copies it.
 - **PDF:** the real pages, one at a time, whole or as wide as the preview
@@ -284,7 +304,7 @@ them or reload.
   - Ctrl+Z puts the new files in the Recycle Bin. In Settings › Viewer: the
     quality of the JPEGs created and whether new files go next to the
     original or into the other pane's folder.
-- **Details (Alt+Shift+P, or «…» › Details pane):** in the other pane, instead
+- **Details (Alt+Shift+P or Alt+Enter, or «…» › Details pane):** in the other pane, instead
   of the preview, the selected file's properties: name, type, size, dates and
   attributes, then Windows' own, grouped as in File Explorer › Properties ›
   Details, with Windows' names. Title, tags, rating, authors and comments can
@@ -338,15 +358,21 @@ the drive index it opens at once, even for a whole drive.
 ## Archives, network and favorites
 
 - **Archives:** Enter on a `.zip`, `.7z`, `.rar`, `.tar` or `.tar.gz` opens it
-  like a folder, with preview; F5 copies out. Nothing can be written inside an
-  archive. Alt+F5 packs: the format follows the name you type (`.zip` unless
+  like a folder, with preview; F5 copies out. Alt+F5 packs: the format follows the name you type (`.zip` unless
   you change it). Alt+F9 extracts. If the archive was downloaded from the
   internet, the files that come out of it are marked as downloaded too, so
   Windows and Office open them with the same care.
+- **Changing an archive:** in a `.zip`, `.7z`, `.tar` or `.tar.gz` opened like
+  a folder, F5 from the other pane (or Ctrl+V, or dragging) copies files in, F7
+  makes a folder, F2 renames, F8 deletes. There is no Recycle Bin inside an
+  archive and Ctrl+Z does not undo: F8 asks first. The archive is written
+  again beside the old one and replaces it only at the end: if you cancel or
+  something goes wrong, it stays as it was (you need free space for a copy).
+  Files added to a password-protected archive get the same password. Moving
+  (F6) in or out is not possible: copy, then delete.
 - **RAR:** read (RAR5 and archives split in parts, `.part1.rar` or `.r00`,
-  too) with the reader Windows already has; not created. RAR files with a
-  password do not open.
-- **Password-protected archives:** password-protected zip and 7z files open,
+  too) with the reader Windows already has; not created.
+- **Password-protected archives:** password-protected zip, 7z and RAR files open,
   preview and extract: the first time the "Password-protected archive" window
   appears; a wrong password is reported and you can try again. The password
   stays in memory while the app is open, never on disk. To create an archive
@@ -474,9 +500,35 @@ Enter resumes the chat in the terminal (`claude --resume`), the first row starts
 a new chat in the folder. The chats are read from `%USERPROFILE%\.claude\projects`
 without changing them. Del moves the chosen chat to the Recycle Bin, after a
 confirmation: its file, the folder beside it with the same name (often the
-larger part) and its file history. To move more than one, select them with
-Shift+↑↓, as with files. A chat written to in the last 5 minutes is not moved,
-as it may still be open.
+larger part), its file history and its temporary files. To move more than one,
+select them with Shift+↑↓, as with files; Ins or Ctrl+click adds or removes
+one, Esc deselects them all. A chat written to in the last 5 minutes is not
+moved, as it may still be open.
+
+Ctrl+P, or the pin at the right of the row, pins a chat: it stays in the
+“Pinned” group at the top of the list, whatever folder you open it from. Ctrl+E,
+or the box, archives it: it goes to the “Archived” group at the bottom, closed,
+and no longer counts in the ✦; a search still finds it. The same key puts it
+back in its area. With several chats selected they act on all of them. This order
+is HugeCommander's own: the chats' files do not change.
+
+**Images and videos of the chat.** F3 on a chat in the list, or the icon at the
+right of its row, opens a window with the images, videos and audio whose whole
+path Claude wrote, or that it sent. It starts from the latest and moves to new
+ones by itself while Claude works: keep it beside the terminal. N and P go
+through all the files; if you are looking at an earlier one, an enlarged one or
+a playing video, it stays there. An image made again under the same name is
+updated. Files on network servers (`\\server\…`) are not listed. For the latest
+chat of the project there is also a command in the palette (Ctrl+Shift+P).
+
+From the terminal `HugeCommander.exe --chat <chat id>` opens it, in the window
+already open if there is one.
+
+"Clean up after deleted chats", in the command palette (Ctrl+Shift+P), looks
+for the temporary files and file history of chats that are no longer there,
+says how many folders they are and how much space they take and, after a
+confirmation, moves them to the Recycle Bin. Those touched in the last day are
+left alone.
 
 Settings › Claude Code sets the color of the counter and changes a few of
 Claude Code's own settings: how long it keeps terminal chats, the language of
@@ -488,7 +540,9 @@ settings.json" opens the file in the editor for everything else.
 ## Settings, theme and language
 
 **Ctrl+,** opens the settings (also the gear in the toolbar): ↑↓ choose,
-Ctrl+↑↓ change section, ← → change the value, Space or Enter toggle. Changes
+Ctrl+↑↓ change section, ← → change the value, Space or Enter toggle. More
+than three values are in a drop-down menu: Space or Enter opens it, ↑↓ choose,
+Enter confirms, Esc closes it with nothing changed. Changes
 apply immediately. Ctrl+Shift+L cycles the theme System, Light, Dark.
 
 **Appearance:** choose which theme to use when Windows is light and which when
@@ -522,10 +576,13 @@ the next start.
   line number and the differing parts underlined; git status as letters.
 - **Animations.** Animated GIFs play by themselves only if Windows'
   "Animation effects" are on; Space or a click stops and starts them.
-- **Limit: screen readers.** Narrator, NVDA and JAWS cannot read the window's
-  content yet (the graphics library does not describe its elements to Windows
-  yet). They read the window title, which names the active folder
-  ("Documents — HugeCommander").
+- **Screen readers** (Narrator, NVDA, JAWS). HugeCommander describes to Windows
+  what is in the window: moving with the keys you hear the chosen item. For a
+  file: the name, the visible columns, whether it is selected, its git status
+  and its comparison sign; for buttons the name and the key; for dialogs the
+  text and the errors; in the editor, F3 and comparisons the line. Notices and
+  the status bar are announced by themselves. Text inside images and PDF pages
+  is not read.
 
 ## Where your data is
 
@@ -551,8 +608,10 @@ report the problem.
 | Ctrl+M | Multi-rename |
 | Ctrl+Z | Undo last operation |
 | Ctrl+Q / F3 | Preview in pane / full window |
+| Ctrl+Shift+N in the preview | Opens it in its own window |
+| + · − · 0 · 1 in the preview | Images: zoom in · zoom out · whole · real size |
 | Space · ← → · ↑↓ · M in the preview | Audio and video: play/pause · 5 seconds · volume · mute |
-| Alt+Shift+P | Details pane (file properties) |
+| Alt+Shift+P, Alt+Enter | Details pane (file properties) |
 | Alt+F7 | Search (also `dupe:` for duplicate files) |
 | Ctrl+Shift+U | Disk usage |
 | Shift+F2 | Compare folders |

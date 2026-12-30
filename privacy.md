@@ -4,7 +4,7 @@ alt: /privacy#english
 ---
 # HugeCommander — Informativa sulla privacy / Privacy policy
 
-Ultimo aggiornamento / Last updated: 17/12/2026
+Ultimo aggiornamento / Last updated: 30/12/2026
 
 - [Italiano](#italiano)
 - [English](#english)
@@ -31,9 +31,11 @@ connessione.
 file solo sul tuo computer:
 
 - `%APPDATA%\HugeCommander\settings.json`: le tue preferenze, i preferiti,
-  le schede salvate, le cartelle aperte all'ultima chiusura e quelle visitate
-  di recente, le scorciatoie che hai cambiato e i server che hai salvato
-  (indirizzo, nome utente, file della chiave; mai la password).
+  le schede e le ricerche salvate, le cartelle aperte all'ultima chiusura e
+  quelle visitate di recente, le scorciatoie che hai cambiato, i comandi
+  utente, i server che hai salvato (indirizzo, nome utente, file della chiave;
+  mai la password) e gli identificativi delle chat di Claude Code che hai
+  fissato o archiviato.
 - `%APPDATA%\HugeCommander\tags.json`: solo se dai etichette colorate ai
   file, il percorso di ogni file etichettato, le sue etichette e il numero
   con cui Windows identifica il file (così le etichette lo seguono quando
@@ -61,6 +63,11 @@ file solo sul tuo computer:
   invece resta solo in memoria finché il programma è aperto.
 - `%TEMP%\explorer-git`: la versione dell'ultimo commit (HEAD) di un file
   che confronti con «Confronta con HEAD».
+- `%TEMP%\HugeCommander`: solo se un tuo comando utente usa `%L` o simili,
+  l'elenco dei percorsi selezionati da passare al programma. Gli elenchi più
+  vecchi di un giorno vengono cancellati quando se ne crea un altro.
+- `%TEMP%\HugeCommander-admin-….json`: solo durante «Riprova come
+  amministratore», i percorsi dei file su cui riprovare; cancellato alla fine.
 
 Le copie in `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` e
 `%TEMP%\explorer-git` vengono cancellate all'avvio del programma quando
@@ -73,16 +80,21 @@ Code solo quando chiedi di importarne uno.
 
 **Claude Code.** Se usi Claude Code, HugeCommander legge sul tuo computer
 le sue chat (`%USERPROFILE%\.claude\projects`: la cartella, il titolo, il ramo
-git e la data di ognuna) per mostrarle raggruppate per area di lavoro; non le
-invia da nessuna parte e non le modifica, tranne quando sposti una chat nel
-Cestino (Canc, dopo una conferma). Scrive nelle impostazioni di Claude Code
+git e la data di ognuna) per mostrarle raggruppate per area di lavoro. Quando
+apri «Immagini e video della chat», cerca nel testo di quella chat i percorsi
+dei file da mostrare, finché la finestra è aperta. Non invia le chat da nessuna
+parte e non le modifica. Le sposta nel Cestino solo se lo chiedi (Canc, dopo una
+conferma), con la loro cronologia dei file e i loro file temporanei
+(`%TEMP%\claude`); lo stesso per i resti di chat già cancellate («Pulisci i
+resti delle chat cancellate», dopo una conferma). Scrive nelle impostazioni di Claude Code
 (`%USERPROFILE%\.claude\settings.json`) solo quando cambi una voce in
 Impostazioni › Claude Code e confermi, lasciando il file com'era in
 `settings.json.bak`.
 
 **Come cancellare i dati.** Disinstallando HugeCommander dal Microsoft Store,
 o cancellando le cartelle `%APPDATA%\HugeCommander`,
-`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` e
+`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\HugeCommander`,
+`%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` e
 `%TEMP%\explorer-git`; le password ricordate si tolgono dal Gestore credenziali di Windows.
 
 **Contatti.** Per domande su questa informativa: supporto@ESEMPIO-DA-DEFINIRE
@@ -108,9 +120,10 @@ the password travels in clear text, as the connection dialog warns.
 your computer only:
 
 - `%APPDATA%\HugeCommander\settings.json`: your preferences, favorites,
-  saved tabs, the folders open when you last closed it and those visited
-  lately, the shortcuts you changed and the servers you saved (address, user
-  name, key file; never the password).
+  saved tabs and searches, the folders open when you last closed it and those
+  visited lately, the shortcuts you changed, your user commands, the servers
+  you saved (address, user name, key file; never the password) and the ids of
+  the Claude Code chats you pinned or archived.
 - `%APPDATA%\HugeCommander\tags.json`: only if you give files colored
   tags, the path of each tagged file, its tags and the number Windows uses
   to identify the file (so the tags follow it when it is moved). The tagged
@@ -138,6 +151,11 @@ your computer only:
   password instead stays only in memory while the program is open.
 - `%TEMP%\explorer-git`: the last-commit (HEAD) version of a file you
   compare with "Compare with HEAD".
+- `%TEMP%\HugeCommander`: only if one of your user commands uses `%L` or the
+  like, the list of selected paths to hand to the program. Lists more than a
+  day old are deleted when another one is made.
+- `%TEMP%\HugeCommander-admin-….json`: only during "Retry as administrator",
+  the paths of the files to retry; deleted at the end.
 
 The copies in `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` and
 `%TEMP%\explorer-git` are deleted when the program starts, once they are
@@ -150,16 +168,21 @@ Visual Studio Code themes only when you ask to import one.
 
 **Claude Code.** If you use Claude Code, HugeCommander reads its chats on
 your computer (`%USERPROFILE%\.claude\projects`: the folder, title, git
-branch and date of each) to show them grouped by workspace; it does not send
-them anywhere and does not change them, except when you move a chat to the
-Recycle Bin (Del, after a confirmation). It writes to Claude Code's settings
+branch and date of each) to show them grouped by workspace. When you open
+"Images and videos of the chat", it looks in that chat's text for the paths of
+the files to show, while the window is open. It does not send the chats
+anywhere and does not change them. It moves them to the Recycle Bin only when
+you ask (Del, after a confirmation), with their file history and temporary
+files (`%TEMP%\claude`); the same goes for what already deleted chats left
+behind ("Clean up after deleted chats", after a confirmation). It writes to Claude Code's settings
 (`%USERPROFILE%\.claude\settings.json`) only when you change an item in
 Settings › Claude Code and confirm, keeping the file as it was in
 `settings.json.bak`.
 
 **How to delete the data.** Uninstall HugeCommander from the Microsoft Store,
 or delete the folders `%APPDATA%\HugeCommander`,
-`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` and
+`%LOCALAPPDATA%\HugeCommander`, `%TEMP%\HugeCommander`,
+`%TEMP%\explorer-remote`, `%TEMP%\explorer-archive` and
 `%TEMP%\explorer-git`; remembered passwords are removed from Windows' Credential Manager.
 
 **Contact.** For questions about this policy: supporto@ESEMPIO-DA-DEFINIRE
